@@ -6,3 +6,4 @@ playwright-report/
 *.tmp
 .DS_Store
 !reports/*.log
+!reports/v*/*.log

@@ -129,3 +129,30 @@ test('large UTF-8 libraries split before byte and record limits and preserve eve
     huge.map((p) => p.id),
   )
 })
+
+test('atomic batch tags preserve order, existing labels and unchanged record revisions', async () => {
+  const db = repo()
+  const a = await db.add(page, { ...draft, tags: ['Konut'] })
+  const b = await db.add(identify('https://b.example/')!, { ...draft, tags: ['İzmir'] })
+  assert.equal(await db.tag([a, b], 'İzmir'), 1)
+  assert.deepEqual(await db.get(b.id), b)
+  const changed = (await db.get(a.id))!
+  assert.deepEqual(changed.tags, ['Konut', 'İzmir'])
+  assert.equal(changed.revision, 2)
+  assert.equal(await db.tag([changed, b], 'İzmir'), 0)
+  assert.deepEqual(await db.get(a.id), changed)
+  assert.throws(() => db.tag([b, b], 'Ev'))
+  for (const tag of ['', ' ', 'a,b', 'A\nB', 'z'.repeat(41)]) assert.throws(() => db.tag([b], tag))
+})
+
+test('batch tagging rolls back all writes for stale, missing, deleted or full records', async () => {
+  const db = repo()
+  const a = await db.add(page, draft)
+  const stale = await db.add(page, draft)
+  const deleted = await db.patch(page.key, stale.id, 1, {}, { deletedAt: Date.now() })
+  const full = await db.add(page, { ...draft, tags: Array.from({ length: 12 }, (_, i) => String(i)) })
+  for (const other of [stale, deleted, full, { id: crypto.randomUUID(), revision: 1 }]) {
+    await assert.rejects(db.tag([a, other], 'Ek'))
+    assert.deepEqual(await db.get(a.id), a)
+  }
+})

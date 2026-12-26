@@ -1,0 +1,26 @@
+/* Hide existing dialogs, floating menus and their text as well as the main view. */
+#root:has(.presentation-shield[open]) > :not(.presentation-shield) { display: none !important; }
+dialog.presentation-shield {
+  background: var(--bg);
+  animation: none;
+  padding: 0;
+  border-radius: 24px;
+  width: min(414px, calc(100% - 32px));
+}
+dialog.presentation-shield::backdrop { background: var(--panel); backdrop-filter: none; }
+.masked-content { text-align: center; padding: 28px 26px; }
+.masked-content .brand { font-size: 18px; gap: 7px; }
+.masked-content .brand img { width: 27px; height: 27px; }
+.masked-icon {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 21px;
+  color: var(--accent);
+  background: var(--accent-tint);
+  margin: 27px auto 18px;
+}
+.masked-icon .lucide { width: 28px; height: 28px; stroke-width: 1.65; }
+.masked-content p { margin: 10px auto 22px; max-width: 310px; font-size: 13px; color: var(--muted); line-height: 1.6; }
+.masked-content h2 { font-size: 22px; letter-spacing: -.04em; }

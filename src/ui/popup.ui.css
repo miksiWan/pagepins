@@ -45,7 +45,7 @@ h1 { font-size: 16px; font-weight: 680; letter-spacing: -.025em; }
   padding: 7px 4px;
   margin: 0 -4px;
   border-top: 1px solid var(--line);
-  max-height: 142px;
+  max-height: 140px;
   overflow: auto;
   scrollbar-width: thin;
 }
@@ -57,7 +57,8 @@ h1 { font-size: 16px; font-weight: 680; letter-spacing: -.025em; }
 .unavailable { text-align: center; padding: 26px 6px; }
 .unavailable .lucide { box-sizing: content-box; margin: 0 auto 15px; background: var(--panel); padding: 11px; width: 24px; height: 24px; border-radius: 14px; color: var(--muted); }
 .unavailable p { font-size: 13px; margin-top: 7px; }
-footer { border-top: 1px solid var(--line); padding: 6px 10px; background: var(--panel); }
-footer .btn { color: var(--accent); width: 100%; padding-inline: 11px; gap: 10px; }
+footer { display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding: 6px 10px; background: var(--panel); }
+footer .btn { color: var(--accent); padding-inline: 9px; gap: 7px; }
+footer .presentation { color: var(--muted); }
 footer .btn .lucide:last-child { margin-left: auto; }
 .error { margin: 10px 0 15px; }

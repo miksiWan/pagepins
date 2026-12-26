@@ -1,0 +1,40 @@
+2026-12-26T04:37:04+03:00
+Host network namespace net:[4026531833]
+Test network namespace net:[4026534852]
+lo               UNKNOWN        127.0.0.1/8 ::1/128
+Empty /home, private /tmp, only loopback, no default route, no host display.
+release/pagepins-v1.0.0.zip: OK
+release/pagepins-v2.0.0.zip: OK
+Package identical to dist. Testing /work/from-zip
+v26.4.0
+Google Chrome for Testing 161.0.8219.4
+_XSERVTransmkdir: Owner of /tmp/.X11-unix should be set to root
+name of display:    :99
+  dimensions:    1280x1024 pixels (325x260 millimeters)
+
+Running 1 test using 1 worker
+
+
+  ✘  1 tests/checklist.spec.ts:97:1 › Minimized pin stays on target for the whole opening animation (5.2s)
+
+
+  1) tests/checklist.spec.ts:97:1 › Minimized pin stays on target for the whole opening animation ──
+
+    Error: expect(received).toBeLessThan(expected)
+
+    Expected: < 1
+    Received:   54.37056025618945
+
+      144 |     const movement = await sample
+      145 |     expect(movement).toBeGreaterThanOrEqual(0)
+    > 146 |     expect(movement).toBeLessThan(1)
+          |                      ^
+      147 |     await r.click(marker)
+      148 |     await r.find(card + '[data-state=saved]')
+      149 |   } finally {
+        at /work/tests/checklist.spec.ts:146:22
+
+    Error Context: test-results/checklist-Minimized-pin-st-60ab0-the-whole-opening-animation/error-context.md
+
+  1 failed
+    tests/checklist.spec.ts:97:1 › Minimized pin stays on target for the whole opening animation ───

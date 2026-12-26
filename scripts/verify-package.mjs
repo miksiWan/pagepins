@@ -7,7 +7,9 @@ import assert from 'node:assert/strict'
 
 const path = await mkdtemp(join(tmpdir(), 'pagepins-zip-'))
 try {
-  const archive = unzipSync(await readFile('release/pagepins-v1.0.0.zip'))
+  const archive = unzipSync(
+    await readFile('release/pagepins-v' + JSON.parse(await readFile('package.json')).version + '.zip'),
+  )
   assert.ok(archive['manifest.json'])
   for (const [key, data] of Object.entries(archive)) {
     assert.match(key, /^(?:[\w-]+\/)*[\w-]+\.[a-z0-9]+$/)

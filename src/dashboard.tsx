@@ -13,33 +13,42 @@ import {
   Layers,
   LayoutGrid,
   List,
+  ListChecks,
   Menu,
   Search,
   SearchX,
   ShieldCheck,
+  SquareCheck,
   Star,
   Trash2,
   X,
 } from 'lucide-react'
 import { api } from './api'
+import { downloadMarkdown } from './export'
 import { originFor } from './identity'
 import { colors, type Color, type Pin } from './model'
+import { tasks, toggleTask } from './tasks'
+import { BulkTag, SelectionBar } from './ui/bulk'
 import { Brand, errorMessage, getQuote, Loading } from './ui/common'
 import { Card, type CardAction } from './ui/card'
+import { Compare } from './ui/compare'
 import { Access, Backup, Dialog, Editor, Guide, Palette, Purge } from './ui/dialogs'
 import { Illustration } from './ui/illustration'
+import { PresentationButton, PresentationGuard } from './ui/presentation'
 import './ui/base.ui.css'
 import './ui/dashboard.ui.css'
 
 const sections = {
   all: { name: 'Tüm notlarım', icon: Layers },
   favorite: { name: 'Favoriler', icon: Star },
+  tasks: { name: 'Yapılacaklar', icon: ListChecks },
   trash: { name: 'Çöp kutusu', icon: Trash2 },
 }
 type Section = keyof typeof sections
 type Panel =
   | { type: 'guide' | 'backup' | 'nav' }
   | { type: 'edit' | 'purge'; pin: Pin }
+  | { type: 'compare' | 'bulkTag'; pins: Pin[] }
   | { type: 'access'; pin: Pin; rebind: boolean }
 type Toast = { message: string; error?: boolean; undo?: Pin }
 const displayBatch = 60
@@ -69,6 +78,10 @@ function Dashboard() {
   const [kind, setKind] = useState('Tümü')
   const [sort, setSort] = useState<Sort>('recent')
   const [list, setList] = useState(false)
+  // null means that selection mode is off. The Set also preserves the user's
+  // column order when filters and sorting change before a comparison.
+  const [selection, setSelection] = useState<Set<string> | null>(null)
+  const selecting = selection !== null
   const [panel, setPanel] = useState<Panel>()
   const [toast, setToast] = useState<Toast>()
   const [limit, setLimit] = useState(displayBatch)
@@ -81,6 +94,11 @@ function Dashboard() {
       const data = await library.all()
       if (id !== loadId.current) return
       setPins(data)
+      setSelection((ids) => {
+        if (!ids?.size) return ids
+        const active = new Set(data.filter((pin) => !pin.deletedAt).map((pin) => pin.id))
+        return new Set([...ids].filter((id) => active.has(id)))
+      })
       setLoadError('')
     } catch (err) {
       if (id === loadId.current) setLoadError(errorMessage(err))
@@ -118,23 +136,47 @@ function Dashboard() {
   }, [toast])
 
   useEffect(() => {
+    if (!selecting || panel) return
+    function cancel(event: KeyboardEvent) {
+      if (
+        event.key !== 'Escape' ||
+        event.defaultPrevented ||
+        document.querySelector('dialog[open], :popover-open, input[type=search]:focus, select:focus')
+      )
+        return
+      setSelection(null)
+    }
+    window.addEventListener('keydown', cancel)
+    return () => window.removeEventListener('keydown', cancel)
+  }, [selecting, panel])
+
+  useEffect(() => {
     setLimit(displayBatch)
     window.scrollTo({ top: 0 })
   }, [query, section, site, tag, color, kind, sort])
+
+  const unfinished = useMemo(
+    () =>
+      new Set(pins.filter((p) => !p.deletedAt && tasks(p.text).some((item) => !item.done)).map((p) => p.id)),
+    [pins],
+  )
 
   const counts = useMemo(
     () => ({
       all: pins.filter((p) => !p.deletedAt).length,
       favorite: pins.filter((p) => !p.deletedAt && p.favorite).length,
+      tasks: unfinished.size,
       trash: pins.filter((p) => p.deletedAt).length,
     }),
-    [pins],
+    [pins, unfinished],
   )
 
   const scope = useMemo(() => {
-    const records = pins.filter((p) =>
-      section === 'trash' ? p.deletedAt : !p.deletedAt && (section === 'all' || p.favorite),
-    )
+    const records = pins.filter((p) => {
+      if (section === 'trash') return p.deletedAt
+      if (section === 'tasks') return unfinished.has(p.id)
+      return !p.deletedAt && (section === 'all' || p.favorite)
+    })
     const sites = [...new Set(records.map((p) => p.page.host))].sort(alpha.compare)
     const tags = new Map<string, number>()
     const searchIndex = new Map<string, string>()
@@ -143,7 +185,7 @@ function Dashboard() {
       searchIndex.set(p.id, fold([p.text, getQuote(p), p.page.title, p.page.host, ...p.tags].join(' ')))
     }
     return { records, sites, tags: [...tags.entries()].sort(([a], [b]) => alpha.compare(a, b)), searchIndex }
-  }, [pins, section])
+  }, [pins, section, unfinished])
 
   const results = useMemo(() => {
     const terms = fold(query.trim()).split(/\s+/).filter(Boolean)
@@ -163,6 +205,48 @@ function Dashboard() {
     })
   }, [scope, site, tag, color, kind, query, sort])
 
+  const selected = useMemo(() => {
+    if (!selection?.size) return []
+    const byId = new Map(pins.map((pin) => [pin.id, pin]))
+    return [...selection].map((id) => byId.get(id)).filter((pin): pin is Pin => !!pin && !pin.deletedAt)
+  }, [pins, selection])
+
+  const matched = selection ? results.filter((pin) => selection.has(pin.id)).length : 0
+  function toggleResults() {
+    const next = new Set(selection)
+    const clear = matched === results.length
+    for (const pin of results) {
+      if (clear) next.delete(pin.id)
+      else next.add(pin.id)
+    }
+    setSelection(next)
+  }
+
+  function pick(id: string) {
+    setSelection((previous) => {
+      const next = new Set(previous)
+      if (!next.delete(id)) next.add(id)
+      return next
+    })
+  }
+
+  function markdown() {
+    try {
+      downloadMarkdown(selected)
+    } catch (err) {
+      setToast({ message: errorMessage(err), error: true })
+    }
+  }
+
+  async function check(pin: Pin, line: number) {
+    try {
+      await api.patch(pin, { text: toggleTask(pin.text, line) })
+    } catch (err) {
+      setToast({ message: errorMessage(err), error: true })
+    }
+    await load()
+  }
+
   const close = () => setPanel(undefined)
   const done = (message: string) => {
     close()
@@ -181,7 +265,14 @@ function Dashboard() {
   async function act(pin: Pin, action: CardAction) {
     try {
       switch (action) {
-        case 'edit':
+        case 'edit': {
+          // A page may have just finished saving while the board is still
+          // coalescing updates. Start the editor with the last committed text.
+          const latest = await library.get(pin.id)
+          if (!latest || latest.deletedAt) throw new Error('Bu kayıt artık düzenlenemiyor.')
+          setPanel({ type: action, pin: latest })
+          return
+        }
         case 'purge':
           setPanel({ type: action, pin })
           return
@@ -225,6 +316,7 @@ function Dashboard() {
               aria-label={name}
               aria-current={section === s ? 'page' : undefined}
               onClick={() => {
+                if (s === 'trash') setSelection(null)
                 setSection(s)
                 reset()
                 close()
@@ -285,7 +377,7 @@ function Dashboard() {
     </>
   )
 
-  const first = !pins.length && !filtered && section === 'all' && !loadError
+  const first = !pins.length && !filtered && section === 'all' && !loadError && !selecting
   const EmptyIcon = filtered ? SearchX : sections[section].icon
   const emptyTitle = filtered
     ? 'Eşleşen kayıt bulunamadı'
@@ -293,14 +385,18 @@ function Dashboard() {
       ? 'Çöp kutusu boş'
       : section === 'favorite'
         ? 'Henüz favori yok'
-        : 'Burada henüz bir kayıt yok'
+        : section === 'tasks'
+          ? 'Bekleyen işiniz yok'
+          : 'Burada henüz bir kayıt yok'
   const emptyDetail = filtered
     ? 'Aramayı değiştirin veya filtreleri temizleyin.'
     : section === 'trash'
       ? 'Sildiğiniz kayıtlar burada tutulur.'
       : section === 'favorite'
         ? 'Bir karttaki yıldızı seçerek favorilerinize ekleyin.'
-        : 'Bir web sayfasında PagePins ile not bırakabilirsiniz.'
+        : section === 'tasks'
+          ? 'Notunuza “- [ ] Aidatı sor” gibi bir satır ekleyin. Tamamlanmamış işleriniz burada görünür.'
+          : 'Bir web sayfasında PagePins ile not bırakabilirsiniz.'
 
   return (
     <>
@@ -342,6 +438,7 @@ function Dashboard() {
               <kbd>/</kbd>
             )}
           </div>
+          <PresentationButton />
           <button
             className="btn backup"
             title="Yedekleme"
@@ -368,6 +465,25 @@ function Dashboard() {
                 {results.length}
               </span>
             )}
+            {!first && !loading && section !== 'trash' && (counts.all > 0 || selecting) && (
+              <button
+                className="btn choose-mode"
+                aria-pressed={selecting}
+                onClick={() => setSelection(selecting ? null : new Set())}
+              >
+                {selecting ? (
+                  <>
+                    <X />
+                    İptal
+                  </>
+                ) : (
+                  <>
+                    <SquareCheck />
+                    Seç
+                  </>
+                )}
+              </button>
+            )}
             {!first && (
               <div className="view">
                 <button
@@ -389,6 +505,17 @@ function Dashboard() {
               </div>
             )}
           </div>
+          {selection && (
+            <SelectionBar
+              pins={selected}
+              outside={selected.length - matched}
+              clear={() => setSelection(new Set())}
+              cancel={() => setSelection(null)}
+              tag={() => setPanel({ type: 'bulkTag', pins: selected })}
+              compare={() => setPanel({ type: 'compare', pins: selected })}
+              markdown={markdown}
+            />
+          )}
           {!first && !loading && (
             <div className="filters">
               <div className="modes">
@@ -425,8 +552,21 @@ function Dashboard() {
               </div>
             </div>
           )}
-          {filtered && (
+          {(filtered || (selection && results.length > 0)) && (
             <div className="refine">
+              {selection && results.length > 0 && (
+                <label className="batch-results">
+                  <input
+                    type="checkbox"
+                    ref={(el) => {
+                      if (el) el.indeterminate = matched > 0 && matched < results.length
+                    }}
+                    checked={matched === results.length}
+                    onChange={toggleResults}
+                  />
+                  Tüm sonuçları seç ({results.length})
+                </label>
+              )}
               {tag && (
                 <button onClick={() => setTag('')}>
                   <span className="ellipsis">#{tag}</span>
@@ -439,9 +579,11 @@ function Dashboard() {
                   <X />
                 </button>
               )}
-              <button className="clear" onClick={reset}>
-                Filtreleri temizle
-              </button>
+              {filtered && (
+                <button className="clear" onClick={reset}>
+                  Filtreleri temizle
+                </button>
+              )}
             </div>
           )}
           {loadError && (
@@ -471,7 +613,15 @@ function Dashboard() {
             <>
               <div className={list ? 'cards list' : 'cards'}>
                 {results.slice(0, limit).map((pin) => (
-                  <Card key={pin.id} pin={pin} act={act} tag={setTag} />
+                  <Card
+                    key={pin.id}
+                    pin={pin}
+                    act={act}
+                    tag={setTag}
+                    check={check}
+                    selected={selection?.has(pin.id)}
+                    pick={pick}
+                  />
                 ))}
               </div>
               {results.length > limit && (
@@ -497,6 +647,17 @@ function Dashboard() {
         </Dialog>
       )}
       {panel?.type === 'edit' && <Editor pin={panel.pin} done={done} close={close} />}
+      {panel?.type === 'bulkTag' && <BulkTag pins={panel.pins} done={done} close={close} />}
+      {panel?.type === 'compare' && (
+        <Compare
+          pins={panel.pins}
+          close={close}
+          open={(pin) => {
+            close()
+            act(pin, 'open')
+          }}
+        />
+      )}
       {panel?.type === 'purge' && <Purge pin={panel.pin} done={done} close={close} />}
       {panel?.type === 'guide' && <Guide close={close} />}
       {panel?.type === 'backup' && <Backup pins={pins} done={done} close={close} />}
@@ -519,4 +680,8 @@ function Dashboard() {
   )
 }
 
-createRoot(document.getElementById('root')!).render(<Dashboard />)
+createRoot(document.getElementById('root')!).render(
+  <PresentationGuard>
+    <Dashboard />
+  </PresentationGuard>,
+)

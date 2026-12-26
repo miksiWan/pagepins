@@ -1,19 +1,22 @@
 #!/bin/bash
-# From project root: bash reports/isolated/run.sh [profiles]
+# From project root: npm run isolated [-- tests/example.spec.ts]
 set -eu -o pipefail
 ulimit -c 0
-mode=${1:-suite}
-case "$mode" in suite|profiles) ;; *) exit 2;; esac
+version=$(node -p "require('./package.json').version")
+[[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+target="reports/v$version"
+if [[ $# != 0 ]]; then target=".qa/v$version"; fi
 browser_dir=$(node --input-type=module -e 'import {chromium} from "@playwright/test"; import path from "node:path"; console.log(path.dirname(path.dirname(path.dirname(chromium.executablePath()))))')
 node_bin=$(node -p 'process.execPath')
 out=$(mktemp -d)
-trap 'rm -r -- "$out"' EXIT
-mkdir -p reports/isolated/"$mode"
+# Retain screenshots and test diagnostics for failed runs as well.
+trap 'cp -r "$out/." "$target/"; rm -r -- "$out"' EXIT
+mkdir -p "$target"
 mounts=()
 for f in src demo tests scripts package.json playwright.config.ts tsconfig.json dist release; do
   mounts+=(--ro-bind "$PWD/$f" "/input/$f")
 done
-if [[ $mode == profiles ]]; then mounts+=(--ro-bind "$PWD/reports/isolated/profiles.spec.ts" /input/profiles.spec.ts); fi
+
 {
 date -Iseconds
 echo "Host network namespace $(readlink /proc/self/ns/net)"
@@ -39,22 +42,17 @@ bwrap --unshare-all --die-with-parent --new-session --clearenv \
   mkdir -m 1777 /tmp/.X11-unix
   cp -r /input/* .
   sha256sum -c release/*.sha256
-  unzip -q release/pagepins-v1.0.0.zip -d "$PAGEPINS_BUILD"
+  unzip -q "release/pagepins-v$1.zip" -d "$PAGEPINS_BUILD"
+  shift
   diff -qr dist "$PAGEPINS_BUILD"
   echo "Package identical to dist. Testing $PAGEPINS_BUILD"
   node --version
   /opt/pw/chromium-*/chrome-linux64/chrome --version
   xvfb-run -a -e /dev/stderr xdpyinfo | grep -E "name of display|dimensions:" || exit 7
-  if [[ $1 == suite ]]; then
-    node --import tsx --test tests/*.test.ts
-    sh scripts/e2e.sh
-  else
-    cp profiles.spec.ts tests/
-    sh scripts/e2e.sh tests/profiles.spec.ts
-  fi
+  if [[ $# == 0 ]]; then node --import tsx --test tests/*.test.ts; fi
+  sh scripts/e2e.sh "$@"
   test -z "$(find /tmp -maxdepth 1 -name "pagepins-test-*" -print -quit)"
   echo "No leftover PagePins browser profiles."
-  ' -- "$mode"
+  ' -- "$version" "$@" || exit $?
 date -Iseconds
-} 2>&1 | tee "reports/isolated/$mode/run.log"
-cp -r "$out/." "reports/isolated/$mode/"
+} 2>&1 | tee "$target/run.log"

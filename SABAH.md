@@ -1,6 +1,10 @@
-# PagePins 1.0.0 hazır
+# PagePins 2.0.0 hazır
 
 Bu klasör çalışan Chrome uzantısını, kaynak kodunu, üretim paketini ve test kanıtlarını içeriyor. Kurulum için derleme yapmanız gerekmiyor. Kişisel tarayıcı profilinize kurulum yapılmadı. Ürün Chrome Web Store’a yüklenmedi.
+
+[2.0 rehberiyle iki ilanı karşılaştırın](docs/YENILIKLER.md) · [İzole test raporu](reports/v2.0.0/README.md)
+
+**1.0 kuruluysa** önce mevcut panodan JSON yedeği alın. Aynı klasörü kullanıyorsanız PagePins kartında **Yeniden yükle** düğmesine basın ve açık sekmeleri yenileyin. Uzantıyı kaldırmak yerel verileri silebilir.
 
 ## Üç adımda kurulum
 
@@ -8,7 +12,7 @@ Bu klasör çalışan Chrome uzantısını, kaynak kodunu, üretim paketini ve t
 2. Sağ üstte **Geliştirici modu**nu açıp **Paketlenmemiş öğe yükle** düğmesine basın.
 3. **`/home/miksiku/projects/pagepins/dist`** klasörünü seçin. Uzantılar menüsünden PagePins’i araç çubuğuna sabitleyebilirsiniz.
 
-Taşınabilir paket [release/pagepins-v1.0.0.zip](release/pagepins-v1.0.0.zip) içinde. Başka bilgisayarda önce ZIP’i kalıcı bir dizine çıkarın, ardından yukarıdaki adımlarda `manifest.json` içeren klasörü seçin. Kullanım sırasında bu klasörü silmeyin veya taşımayın.
+Taşınabilir paket [release/pagepins-v2.0.0.zip](release/pagepins-v2.0.0.zip) içinde. Başka bilgisayarda önce ZIP’i kalıcı bir dizine çıkarın, ardından yukarıdaki adımlarda `manifest.json` içeren klasörü seçin. Kullanım sırasında bu klasörü silmeyin veya taşımayın.
 
 ## Bir dakikalık deneme
 
@@ -36,10 +40,10 @@ cd /home/miksiku/projects/pagepins && npm run demo
 
 ## Doğrulama ve sınırlar
 
-Son denetimde bağımlılıklar kilit dosyasından kuruldu. Lint, tür denetimi, 11 birim testi, 14 Chromium konum testi ve uzantı yüklü 14 uçtan uca test geçti. ZIP içindeki 16 dosya üretim diziniyle karşılaştırıldı. Temiz dizine açılan pakette tarayıcıyı yeniden başlatma, sohbet ve adres ayrımı senaryoları tekrar geçti. [Ayrıntılı test raporu ve ölçümler](reports/test-results.md) ile [ekran görüntüleri](reports/screenshots/) proje içindedir.
+[Doğrulama raporunda](reports/v2.0.0/README.md) ZIP’ten kurulum, 1.0’dan yükseltme, testler, [ekran görüntüleri](reports/v2.0.0/screenshots/) ve sınırlamalar yer alıyor.
 
 Testlerde gerçek Chromium ve sentetik sayfalar kullanıldı. Canlı Sahibinden ilanlarına veya kişisel ChatGPT sohbetlerine girilmedi. Site tasarımı bütünüyle değişirse ya da metin yalnızca kaydırınca yüklenirse hedefi elle bulmak gerekebilir. Dar sayfalarda notlar başka içerikleri örtebilir. Kartı taşıyabilir veya küçültebilirsiniz.
 
 Yalnızca masaüstündeki HTTP ve HTTPS sayfalarının ana belgesi desteklenir. Chrome iç sayfaları, Web Mağazası, gizli mod, yerleşik PDF görüntüleyicisi, iframe içi ve kapalı gölge ağaçlar kapsam dışındadır. ChatGPT’de önce kayıtlı sohbete geçin. Kişisel veri saklamadan önce [gizlilik notlarını](docs/GIZLILIK.md) okuyun.
 
-[Tüm kısayollar ve geliştirme komutları](README.md) · [Teknik tasarım ve araştırma](docs/MIMARI.md) · [Test günlüğü](reports/verification.log)
+[Tüm kısayollar ve geliştirme komutları](README.md) · [Teknik tasarım ve araştırma](docs/MIMARI.md) · [Test günlüğü](reports/v2.0.0/verification.log)

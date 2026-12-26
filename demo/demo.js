@@ -68,17 +68,22 @@ if (path.startsWith('/c/')) {
   CSS.highlights.set('site-owned', new Highlight(range))
 } else {
   const car = path === '/ilan/oto'
-  const title = car ? 'İlk sahibinden, bakımlı klasik otomobil' : 'Moda’da ferah, balkonlu köşe daire'
+  const alternative = path === '/ilan/ev-2'
+  const title = alternative
+    ? 'Yeldeğirmeni’nde teraslı daire'
+    : car
+      ? 'İlk sahibinden, bakımlı klasik otomobil'
+      : 'Moda’da ferah, balkonlu köşe daire'
   document.title = title + ' · İstanbul'
   main.innerHTML = `
   <div class="meta">${car ? 'Vasıta  /  Otomobil' : 'Emlak  /  Satılık  /  Daire'}  /  İstanbul</div>
   <h1>${title}</h1>
-  <span class="meta">Kadıköy, İstanbul  ·  İlan no. ${car ? '342152' : '343517'}</span>
+  <span class="meta">Kadıköy, İstanbul  ·  İlan no. ${alternative ? '343620' : car ? '342152' : '343517'}</span>
   <div id="extra"></div>
   <div class="grid">
     <img id="photo" src="/${car ? 'araba' : 'ev'}.svg" alt="${car ? 'Otomobil' : 'Binanın dış cephesi'}">
     <aside>
-      <span id="price">${car ? '870.000' : '3.950.000'} TL</span>
+      <span id="price">${alternative ? '3.790.000' : car ? '870.000' : '3.950.000'} TL</span>
       <dl>${(car
         ? [
             ['Model yılı', '1974'],
@@ -88,11 +93,11 @@ if (path.startsWith('/c/')) {
             ['Renk', 'Kırmızı'],
           ]
         : [
-            ['Net alan', '103 m²'],
+            ['Net alan', alternative ? '92 m²' : '103 m²'],
             ['Oda sayısı', '3 + 1'],
             ['Bulunduğu kat', '3. kat'],
             ['Isıtma', 'Kombi'],
-            ['Aidat', '1.650 TL'],
+            ['Aidat', alternative ? '950 TL' : '1.650 TL'],
           ]
       )
         .map(([k, v]) => '<dt>' + k + '</dt><dd>' + v + '</dd>')
@@ -100,8 +105,8 @@ if (path.startsWith('/c/')) {
     </aside>
   </div>
   <h2>İlan açıklaması</h2>
-  <p id="description">${car ? 'Bakımlar düzenli olarak yapıldı. Orijinal döşemeleri korunmuştur.' : 'Güneş alan geniş odalar, <strong>kapalı</strong> <em>otopark</em> ve ortak bahçe. Sahile yürüyerek beş dakika mesafededir.'}</p>
-  <div class="controls"><button id="shift">Üste içerik ekle</button><button id="change">Fiyatı değiştir</button><a href="#details">Ayrıntılara git ↓</a></div>
+  <p id="description">${alternative ? 'Sessiz bir ara sokakta, geniş teraslı daire. Metroya yürüyerek üç dakika.' : car ? 'Bakımlar düzenli olarak yapıldı. Orijinal döşemeleri korunmuştur.' : 'Güneş alan geniş odalar, <strong>kapalı</strong> <em>otopark</em> ve ortak bahçe. Sahile yürüyerek beş dakika mesafededir.'}</p>
+  <div class="controls"><button id="shift">Üste içerik ekle</button><button id="change">Fiyatı değiştir</button><a href="#details">Ayrıntılara git ↓</a>${car ? '' : alternative ? '<a href="/ilan/ev">Moda’daki daire →</a>' : '<a href="/ilan/ev-2">Yeldeğirmeni’ndeki daire →</a>'}</div>
   <section id="details"><h2>Ek bilgiler</h2><div id="delayed"></div></section>`
   document.querySelector('#shift').onclick = () => {
     const el = document.querySelector('#extra')
@@ -109,7 +114,11 @@ if (path.startsWith('/c/')) {
     el.textContent = el.classList.contains('visible') ? 'Sonradan yüklenen içerik' : ''
   }
   document.querySelector('#change').onclick = () =>
-    (document.querySelector('#price').textContent = car ? '835.000 TL' : '3.890.000 TL')
+    (document.querySelector('#price').textContent = alternative
+      ? '3.690.000 TL'
+      : car
+        ? '835.000 TL'
+        : '3.890.000 TL')
   setTimeout(
     () =>
       (document.querySelector('#delayed').innerHTML =

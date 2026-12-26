@@ -1,0 +1,24 @@
+2026-12-26T04:32:34+03:00
+Host network namespace net:[4026531833]
+Test network namespace net:[4026534982]
+lo               UNKNOWN        127.0.0.1/8 ::1/128
+Empty /home, private /tmp, only loopback, no default route, no host display.
+release/pagepins-v1.0.0.zip: OK
+release/pagepins-v2.0.0.zip: OK
+Package identical to dist. Testing /work/from-zip
+v26.4.0
+Google Chrome for Testing 161.0.8219.4
+_XSERVTransmkdir: Owner of /tmp/.X11-unix should be set to root
+name of display:    :99
+  dimensions:    1280x1024 pixels (325x260 millimeters)
+
+Running 2 tests using 1 worker
+
+
+  ✓  1 tests/compare.spec.ts:114:1 › Checklist editor and task inbox update the original page without navigation or dropped lines (7.5s)
+
+  ✓  2 tests/compare.spec.ts:114:1 › Checklist editor and task inbox update the original page without navigation or dropped lines (5.5s)
+
+  2 passed (15.2s)
+No leftover PagePins browser profiles.
+2026-12-26T04:32:51+03:00

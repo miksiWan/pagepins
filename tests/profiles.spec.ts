@@ -9,7 +9,7 @@ test('Two Chrome profiles keep notes, highlights and site grants independent on 
   const quote = 'kapalı otopark'
   const permission = (r: Run) =>
     r.dash.evaluate(() => chrome.permissions.contains({ origins: ['http://127.0.0.1/*'] }))
-  const read = (r: Run) => r.records().then(pins => pins.map(pin => pin.text).filter(Boolean))
+  const read = (r: Run) => r.records().then((pins) => pins.map((pin) => pin.text).filter(Boolean))
   try {
     await a.start()
     const id = a.worker.url()
@@ -51,7 +51,7 @@ test('Two Chrome profiles keep notes, highlights and site grants independent on 
     expect(await a.records()).toHaveLength(2)
     expect(await read(a)).toEqual([textA])
     expect((await a.find(card + ' textarea')).value).toBe(textA)
-    await expect.poll(async () => (await a.marks()).map(m => m.text)).toEqual([quote])
+    await expect.poll(async () => (await a.marks()).map((m) => m.text)).toEqual([quote])
     await a.page.screenshot({ path: shot('profile-a'), animations: 'disabled' })
     console.log('A after relaunch: restored A note, highlight and permission. No B note.')
     await a.context.close()

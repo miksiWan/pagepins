@@ -6,6 +6,9 @@ async function send<T>(op: string, data?: object): Promise<T> {
   return reply.value
 }
 export const api = {
+  presentation: (enabled: boolean) => send<void>('presentation', { enabled }),
+  tag: (pins: Pin[], tag: string) =>
+    send<number>('tag', { refs: pins.map(({ id, revision }) => ({ id, revision })), tag }),
   state: (key: string) => send<PageState>('state', { key }),
   add: (key: string, draft: Draft) => send<Pin>('add', { key, draft }),
   patch: (pin: Pin, change: Partial<Fields>) =>

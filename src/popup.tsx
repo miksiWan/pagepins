@@ -16,6 +16,7 @@ import {
 import { api } from './api'
 import type { TabInfo } from './model'
 import { Brand, Loading, describe, errorMessage, getQuote, paperStyle } from './ui/common'
+import { PresentationButton, PresentationGuard } from './ui/presentation'
 import './ui/base.ui.css'
 import './ui/popup.ui.css'
 
@@ -178,6 +179,7 @@ function Popup() {
         )}
       </main>
       <footer>
+        <PresentationButton label />
         <button className="btn" disabled={busy} onClick={() => run(() => chrome.runtime.openOptionsPage())}>
           <Layers />
           Tüm notlarım
@@ -188,4 +190,8 @@ function Popup() {
   )
 }
 
-createRoot(document.getElementById('root')!).render(<Popup />)
+createRoot(document.getElementById('root')!).render(
+  <PresentationGuard popup>
+    <Popup />
+  </PresentationGuard>,
+)

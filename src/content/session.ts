@@ -61,7 +61,8 @@ export class Session {
     reveal: (id) => this.jump(id),
   })
   private entries = new Map<string, Entry>()
-  private hidden = false
+  private hidden = true
+  private concealment = 0
   private disposed = false
   private reads = 0
   private z = 1
@@ -261,9 +262,10 @@ export class Session {
 
   async refresh(action?: { mode: Mode } | { id: string; rebind: boolean }) {
     const read = ++this.reads
+    const epoch = this.concealment
     try {
       const state = await api.state(this.key)
-      if (this.disposed || (read !== this.reads && !action)) return
+      if (this.disposed || epoch !== this.concealment || (read !== this.reads && !action)) return
       const changed = state.hidden !== this.hidden
       this.hidden = state.hidden
       const active = new Set(state.pins.map((pin) => pin.id))
@@ -304,7 +306,7 @@ export class Session {
         })
       }
     } catch (err) {
-      if (!this.disposed && action) this.surface.toast(errorMessage(err))
+      if (!this.disposed && action && epoch === this.concealment) this.surface.toast(errorMessage(err))
     }
   }
 
@@ -343,6 +345,7 @@ export class Session {
       const pin = await api.add(this.key, draft)
       if (this.disposed) return
       this.entries.set(pin.id, { pin, pending: 0 })
+      if (this.hidden) return
       invalidateAnchors()
       this.resolve()
       const entry = this.entries.get(pin.id)!
@@ -482,6 +485,12 @@ export class Session {
     } catch (err) {
       if (!this.disposed && !this.hidden) this.surface.toast(errorMessage(err))
     }
+  }
+
+  conceal() {
+    this.concealment++
+    this.hidden = true
+    this.hide()
   }
 
   private hide() {

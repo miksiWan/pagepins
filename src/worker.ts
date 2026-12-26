@@ -13,6 +13,19 @@ const send = (tabId: number, message: ContentMessage) =>
   chrome.tabs.sendMessage(tabId, message, { frameId: 0 }).catch(() => {})
 const targetKey = (id: number) => 'navigation:' + id
 const clearBadge = (tabId: number) => chrome.action.setBadgeText({ tabId, text: '' }).catch(() => {})
+const presenting = async () => (await chrome.storage.session.get('presentation')).presentation === true
+const paused = 'Sunum modu açık. Önce PagePins menüsünden sunum modunu kapatın.'
+
+// Keep the session-wide mask separate from persistent per-page preferences.
+// Temporary activeTab grants may hide tab.url, so send only a boolean to every tab.
+async function presentation(enabled: boolean) {
+  if (typeof enabled !== 'boolean') throw new Error(denied)
+  await chrome.storage.session.set({ presentation: enabled })
+  const tabs = await chrome.tabs.query({})
+  await Promise.all(tabs.map((tab) => (tab.id ? send(tab.id, { type: 'presentation', enabled }) : undefined)))
+  await chrome.action.setBadgeText({ text: enabled ? 'Ⅱ' : '' })
+  await chrome.action.setTitle({ title: enabled ? 'PagePins · Sunum modu açık' : 'PagePins' })
+}
 
 async function registerSites() {
   const matches = (await chrome.permissions.getAll()).origins?.filter(safeHosts).sort() ?? []
@@ -181,6 +194,8 @@ async function tabAction(tabId: number, op: string, value: unknown, key: string,
 
 interface Input {
   op: string
+  tag: string
+  refs: Pick<Pin, 'id' | 'revision'>[]
   id: string
   key: string
   revision: number
@@ -208,9 +223,18 @@ async function handle(m: Input, s: chrome.runtime.MessageSender) {
       : null
   if (!internal && (!page || page.key !== m.key || !['state', 'add', 'patch', 'ack'].includes(m.op)))
     throw new Error(changedPage)
+  if (['open', 'tab', 'jump', 'mode', 'hide'].includes(m.op) && (await presenting())) throw new Error(paused)
   switch (m.op) {
+    case 'presentation':
+      return presentation(m.enabled)
+    case 'tag': {
+      const count = await repo.tag(m.refs, m.tag)
+      if (count) notify('*')
+      return count
+    }
     case 'state': {
       if (!page || !tabId) throw new Error(denied)
+      if (await presenting()) return { page, hidden: true, pins: [] }
       const [pins, hidden, pending] = await Promise.all([
         repo.forPage(page.key),
         repo.hidden(page.key),
@@ -280,12 +304,14 @@ chrome.runtime.onMessage.addListener((m, s, reply) => {
   return true
 })
 chrome.commands.onCommand.addListener(async (name, tab) => {
-  if (!tab?.id) return
   try {
+    const masked = await presenting()
+    if (name === 'presentation') return await presentation(!masked)
+    if (masked || !tab?.id) return
     const page = await getTab(tab.id)
     if (name === 'place') await tabAction(tab.id, 'mode', 'place', page.key)
     else if (name === 'visibility') await tabAction(tab.id, 'hide', !(await repo.hidden(page.key)), page.key)
   } catch {
-    await chrome.action.setBadgeText({ tabId: tab.id, text: '!' }).catch(() => {})
+    if (tab?.id) await chrome.action.setBadgeText({ tabId: tab.id, text: '!' }).catch(() => {})
   }
 })

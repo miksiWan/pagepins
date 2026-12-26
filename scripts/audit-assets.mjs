@@ -3,7 +3,8 @@ import { unzipSync } from 'fflate'
 import assert from 'node:assert/strict'
 import sharp from 'sharp'
 import { createHash } from 'node:crypto'
-const bytes = await readFile('release/pagepins-v1.0.0.zip')
+const archive = 'release/pagepins-v' + JSON.parse(await readFile('package.json')).version + '.zip'
+const bytes = await readFile(archive)
 const files = unzipSync(bytes)
 const meta = JSON.parse(Buffer.from(files['manifest.json']).toString())
 assert.equal(meta.version, JSON.parse(await readFile('package.json')).version)
@@ -27,7 +28,7 @@ for (const file in files) {
       assert.ok(files[asset], asset)
 }
 const sha = createHash('sha256').update(bytes).digest('hex')
-assert.equal((await readFile('release/pagepins-v1.0.0.zip.sha256', 'utf8')).split(' ')[0], sha)
+assert.equal((await readFile(archive + '.sha256', 'utf8')).split(' ')[0], sha)
 console.log(
   'File count',
   Object.keys(files).length,

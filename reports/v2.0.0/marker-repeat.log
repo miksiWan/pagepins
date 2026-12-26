@@ -1,0 +1,36 @@
+
+> pagepins@2.0.0 isolated
+> bash scripts/isolated.sh tests/checklist.spec.ts -g Minimized pin stays|Checklist conversion --repeat-each 3
+
+2026-12-26T04:38:23+03:00
+Host network namespace net:[4026531833]
+Test network namespace net:[4026535239]
+lo               UNKNOWN        127.0.0.1/8 ::1/128
+Empty /home, private /tmp, only loopback, no default route, no host display.
+release/pagepins-v1.0.0.zip: OK
+release/pagepins-v2.0.0.zip: OK
+Package identical to dist. Testing /work/from-zip
+v26.4.0
+Google Chrome for Testing 161.0.8219.4
+_XSERVTransmkdir: Owner of /tmp/.X11-unix should be set to root
+name of display:    :99
+  dimensions:    1280x1024 pixels (325x260 millimeters)
+
+Running 6 tests using 1 worker
+
+
+  ✓  1 tests/checklist.spec.ts:4:1 › Checklist conversion, rapid keyboard toggles, undo, card and dashboard persistence (5.9s)
+Marker center movement in CSS pixels 0.00006291359902370698
+  ✓  2 tests/checklist.spec.ts:97:1 › Minimized pin stays on target for the whole opening animation (4.0s)
+
+  ✓  3 tests/checklist.spec.ts:4:1 › Checklist conversion, rapid keyboard toggles, undo, card and dashboard persistence (4.6s)
+Marker center movement in CSS pixels 0.00006291359902370698
+  ✓  4 tests/checklist.spec.ts:97:1 › Minimized pin stays on target for the whole opening animation (3.4s)
+
+  ✓  5 tests/checklist.spec.ts:4:1 › Checklist conversion, rapid keyboard toggles, undo, card and dashboard persistence (4.6s)
+Marker center movement in CSS pixels 0.00006291359902370698
+  ✓  6 tests/checklist.spec.ts:97:1 › Minimized pin stays on target for the whole opening animation (3.2s)
+
+  6 passed (27.3s)
+No leftover PagePins browser profiles.
+2026-12-26T04:38:51+03:00

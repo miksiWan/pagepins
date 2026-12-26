@@ -1,4 +1,4 @@
-# PagePins 1.0.0 ile gizlilik
+# PagePins 2.0.0 ile gizlilik
 
 ## Cihazda kalan bilgiler
 
@@ -14,7 +14,7 @@
 | --- | --- |
 | `activeTab` | Kullanıcı menüyü veya kısayolu çalıştırınca o sekmede geçici erişim |
 | `scripting` | Sayfa araçlarını ana çerçeveye yerleştirme ve izin verilen sitelerde sonraki ziyaretler için kaydetme |
-| `storage` | Açılmakta olan sekmeye ait geçici gezinme hedefi |
+| `storage` | Geçici gezinme hedefi ve tarayıcı oturumuna ait sunum tercihi |
 | İsteğe bağlı HTTP ve HTTPS | Her site için doğrudan kullanıcı eylemiyle otomatik yükleme izni |
 
 Site izni protokol ve ana bilgisayar adına bağlıdır. Chrome izin deseni bütün portları kapsar. Sayfa kayıtları portu da hesaba katar. İzni menüden kapatabilir veya Chrome uzantı ayarlarında kaldırabilirsiniz. Bu işlem kaydedilmiş notları silmez.
@@ -23,7 +23,11 @@ Site izni protokol ve ana bilgisayar adına bağlıdır. Chrome izin deseni büt
 
 PagePins hesap, bulut eşitleme, analitik veya harici yazı tipi hizmeti kullanmaz. Uzantı sunucuya not göndermez. **Yerine git** seçildiğinde tarayıcı kaynak siteyi açar. Site, bu normal ziyareti görebilir. Panoda **Kopyala** seçeneği bir kullanıcı eylemiyle metni sistem panosuna yazar. Uzantı pano geçmişini okumaz.
 
-Kartlar kapalı Shadow DOM içinde çalışır. Bu katman sayfa stilleri ile arayüzün karışmasını azaltır. Kötü niyetli bir sayfa klavye olaylarını dinleyebilir veya vurgulanan aralığı fark edebilir. Güvenmediğiniz sitelere hassas bilgi yazmayın. Sunumdan önce **Bu sayfada göster** seçeneğini kapatın. Pano ve açılır menü yine kayıtları gösterebilir.
+Kartlar kapalı Shadow DOM içinde çalışır. Bu katman sayfa stilleri ile arayüzün karışmasını azaltır. Kötü niyetli bir sayfa klavye olaylarını dinleyebilir veya vurgulanan aralığı fark edebilir. Güvenmediğiniz sitelere hassas bilgi yazmayın. **Bu sayfada göster** tek sayfanın görünürlüğünü kalıcı olarak değiştirir.
+
+**Sunum modu** açık web sayfalarından kart, vurgu ve araçları kaldırır. Eklenti panosu ve açılır menüde kayıtlar yerine sunum ekranı görünür. Bu görsel gizleme işlevi parola koruması sağlamaz. Önceden alınmış ekran görüntülerini, sekme önizlemelerini, panoya kopyaladığınız yazıları ve indirilen dosyaları gizlemez. Eski sürümle açık kalmış sayfaları yenileyin. Donmuş sekmeleri ve paylaşılacak pencereyi kontrol edin. Tarayıcı oturumu sona erdiğinde veya uzantı yeniden yüklendiğinde sunum tercihi sıfırlanır.
+
+**Karşılaştırma** yalnızca seçtiğiniz kayıtların metnini kullanır. İlanlardan otomatik bilgi toplamaz. **Markdown** seçili kayıtların başlık, bağlantı, alıntı, metin, görev ve etiketlerini şifresiz dosyaya indirir. Filtre dışında kalan seçili kayıtlar da dosyaya girer. Paylaşmadan önce içeriği kontrol edin.
 
 Şifre alanları, form düzenleyicileri ve düzenlenebilir sohbet girişleri vurgu hedefi olarak kabul edilmez. Bilinen oturum açma, imzalı bağlantı ve erişim bilgisi kalıpları engellenir. Tüm özel adres biçimlerinin tanınacağı garanti edilemez. Aynı tarayıcı profilinde aynı URL’yi farklı site hesapları kullanıyorsa notlar ortak görünebilir. Ayırmak için ayrı Chrome profilleri kullanın.
 

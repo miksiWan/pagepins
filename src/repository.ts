@@ -177,6 +177,47 @@ export class Repository {
       return old.page.key
     })
   }
+  tag(refs: Pick<Pin, 'id' | 'revision'>[], tag: string): Promise<number> {
+    if (
+      typeof tag !== 'string' ||
+      !tag.trim() ||
+      tag.length > 40 ||
+      tag !== tag.trim() ||
+      /[,\r\n]/.test(tag)
+    )
+      throw new Error('Virgül içermeyen, en fazla 40 karakterlik bir etiket yazın.')
+    if (
+      !Array.isArray(refs) ||
+      !refs.length ||
+      refs.length > 20000 ||
+      refs.some((r) => typeof r?.id !== 'string' || !Number.isSafeInteger(r.revision)) ||
+      new Set(refs.map((r) => r.id)).size !== refs.length
+    )
+      throw new Error('Seçimi kontrol edin. Bir kerede en fazla 20.000 kayıt etiketlenebilir.')
+    // The single transaction rolls back earlier writes if even the last card is stale.
+    return this.run('pins', 'readwrite', async (store) => {
+      let count = 0
+      const now = Date.now()
+      for (const { id, revision } of refs) {
+        const pin: Pin | undefined = await request(store.get(id))
+        if (!pin || pin.deletedAt || pin.revision !== revision)
+          throw new Error('Seçilen kayıtlardan biri değişti. Hiçbir etiket eklenmedi. Seçimi kontrol edin.')
+        if (pin.tags.includes(tag)) continue
+        if (pin.tags.length >= 12)
+          throw new Error('Bir kayıt 12 etiket sınırına ulaştı. Hiçbir etiket eklenmedi.')
+        store.put(
+          verify({
+            ...pin,
+            tags: [...pin.tags, tag],
+            revision: revision + 1,
+            updatedAt: Math.max(now, pin.updatedAt + 1),
+          }),
+        )
+        count++
+      }
+      return count
+    })
+  }
   restore(pins: Pin[]) {
     validateBatch(pins)
     return this.run('pins', 'readwrite', async (s) => {

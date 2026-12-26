@@ -21,17 +21,12 @@ Her iki koşuda da ZIP paketinin SHA-256 özetini doğruladım. Paketi boş bir 
 3. A profilini yeniden başlattım. İlk not, vurgu ve site izni geri geldi. B profilindeki not görünmedi.
 4. B profilini yeniden başlattım. Otomatik gösterim kapalı kaldı. Uzantıyı açınca yalnızca B profilindeki not göründü.
 
-[Profil A](profiles/screenshots/profile-a.png) · [Profil B](profiles/screenshots/profile-b.png) · [Test kodu](profiles.spec.ts) · [Profil sonucunun JSON kaydı](profiles/e2e.json)
+[Profil A](profiles/screenshots/profile-a.png) · [Profil B](profiles/screenshots/profile-b.png) · [Test kodu](../../tests/profiles.spec.ts) · [Profil sonucunun JSON kaydı](profiles/e2e.json)
 
 ## Test ortamı hakkında
 
 [İlk başlatma denemesinde](initial-xvfb.log) sanal ekran açılamadığı için 14 uzantı senaryosu tarayıcı başlatma aşamasında durdu. Xvfb açılışında NVIDIA EGL sürücüsü hatası görüldü. İzole ortam içinde Mesa yazılım çizimini seçtim ve testlere başlamadan önce ekran bağlantısını doğrulayan bir kontrol ekledim. Xvfb, geçici soket dizininin sahibinin root olmadığına dair uyarı veriyor. Bu dizin yalnızca ayrı ortamda bulunuyor.
 
-## Aynı makinede tekrarlama
+## Tekrar çalıştırma
 
-Proje kökünde mevcut bağımlılıklar, Playwright Chromium, Bubblewrap, Mesa, Xvfb, xdpyinfo ve etkin Linux kullanıcı ad alanları gerekir. Aşağıdaki betik bu makinenin Linux dizin düzenini kullanır. Her komut ilgili koşunun raporlarını günceller.
-
-```bash
-bash reports/isolated/run.sh
-bash reports/isolated/run.sh profiles
-```
+Bu rapor v1.0.0 etiketine aittir. Güncel sürümde tüm testleri izole olarak çalıştırmak için proje kökünde `npm run isolated` komutunu kullanın.

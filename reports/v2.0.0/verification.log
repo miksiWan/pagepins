@@ -1,0 +1,159 @@
+
+> pagepins@2.0.0 check:isolated
+> npm run lint && npm run typecheck && npm run release && node scripts/audit-assets.mjs && npm run isolated
+
+
+> pagepins@2.0.0 lint
+> eslint src tests scripts
+
+
+> pagepins@2.0.0 typecheck
+> tsc --noEmit
+
+
+> pagepins@2.0.0 release
+> npm run build && node scripts/package.mjs
+
+
+> pagepins@2.0.0 build
+> node scripts/build.mjs
+
+
+  dist/content.js  55.6kb
+  dist/worker.js   16.3kb
+
+⚡ Done in 226ms
+
+  dist/dashboard.js                             290.2kb
+  dist/popup.js                                 230.9kb
+  dist/fonts/inter-latin-ext-wght-normal.woff2   79.9kb
+  dist/fonts/inter-latin-wght-normal.woff2       45.5kb
+  dist/dashboard.css                             31.1kb
+  dist/popup.css                                  6.5kb
+
+⚡ Done in 328ms
+release/pagepins-v2.0.0.zip 357264 bytes, 16 files verified 9507b44a00df93edb6c68becc0432a0e46f36723f4aa42e65f0a60e7fe10f7f2
+File count 16 ZIP byte length 357264 manifest PagePins 2.0.0 icons and references OK
+SHA-256 9507b44a00df93edb6c68becc0432a0e46f36723f4aa42e65f0a60e7fe10f7f2
+
+> pagepins@2.0.0 isolated
+> bash scripts/isolated.sh
+
+2026-12-26T04:37:28+03:00
+Host network namespace net:[4026531833]
+Test network namespace net:[4026534982]
+lo               UNKNOWN        127.0.0.1/8 ::1/128
+Empty /home, private /tmp, only loopback, no default route, no host display.
+release/pagepins-v1.0.0.zip: OK
+release/pagepins-v2.0.0.zip: OK
+Package identical to dist. Testing /work/from-zip
+v26.4.0
+Google Chrome for Testing 161.0.8219.4
+_XSERVTransmkdir: Owner of /tmp/.X11-unix should be set to root
+name of display:    :99
+  dimensions:    1280x1024 pixels (325x260 millimeters)
+✔ Sütunlar seçildiği sırada kalır, aynı sayfadaki kayıtlar tarih ve kimliğe göre sıralanır (15.500345ms)
+✔ Aynı ilan kimliğini taşıyan iki farklı bağlantı tek kaynağa dönüşür (0.702823ms)
+✔ Türkçe ölçütler tüm sayfalarda hizalanır, aynı değerin tekrarları birleştirilir (3.470075ms)
+✔ Alıntı, başlık, görev, saat ve adreslerden otomatik ölçüt türetilmez (0.434342ms)
+✔ Markdown, seçilen notları, alıntıları, etiketleri ve görev durumlarını korur (0.827564ms)
+✔ Dışa aktarmada başlık, alıntı, görev ve etiketler HTML veya Markdown bağlantısı üretemez (1.149795ms)
+✔ Geçersiz protokoller, hassas bağlantılar ve kaynak kimliği uyuşmazlığı dışa aktarılmaz (0.334721ms)
+✔ only known tracking parameters and ordinary page fragments are discarded (3.165285ms)
+✔ Sahibinden listing IDs apply to exact detail routes only (0.777627ms)
+✔ conversation route adapters reject unstable chats and isolate separate IDs (0.437733ms)
+✔ credentials, auth URLs and privileged schemes are excluded (0.247542ms)
+✔ inbox hash routes and broken encoded parameters cannot leak notes or credentials (0.269226ms)
+✔ strict writes, independent pages and field-level concurrency (25.180046ms)
+✔ trash with undo, rev-checked permanent deletion and visibility through reconnect (4.83292ms)
+✔ backup round trip preserves existing records and rejects malformed imports before committing (6.349967ms)
+✔ version 1 database upgrades without losing annotations (2.550468ms)
+✔ stale optimistic values at current revision cannot erase concurrent text (1.822353ms)
+✔ large UTF-8 libraries split before byte and record limits and preserve every ID (477.397963ms)
+✔ atomic batch tags preserve order, existing labels and unchanged record revisions (2.909934ms)
+✔ batch tagging rolls back all writes for stale, missing, deleted or full records (2.359086ms)
+✔ Markdown checkboxes keep their source line numbers, accents and duplicate labels (1.902289ms)
+✔ Malformed, empty, inline or out-of-range items never rewrite unrelated text (0.307463ms)
+✔ Checklist conversion round-trips ordinary prose without losing blank lines or spaces (0.340176ms)
+✔ Enter continues indented tasks, exits an empty row and leaves plain text unchanged (0.22694ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 834.17242
+
+Running 39 tests using 1 worker
+
+  ✓   1 tests/anchors.spec.ts:20:1 › İç içe metin, emoji, Türkçe ve NBSP biçim değişiminde korunur (244ms)
+  ✓   2 tests/anchors.spec.ts:51:1 › Tüm olası satır içi aralıklar düğüm ve boşluk sınırlarında geri çevrilebilir (161ms)
+  ✓   3 tests/anchors.spec.ts:79:1 › Paragraflar, kod satırları ve satır sonları arasında seçim (146ms)
+  ✓   4 tests/anchors.spec.ts:96:1 › Aynı cümle başka mesajda görünse bile mesaj kimliği değiştirilemez (164ms)
+  ✓   5 tests/anchors.spec.ts:119:1 › Bağlamla ayrıştırılan tekrarlar, gerçek belirsizlik ve kayıp içerik (180ms)
+  ✓   6 tests/anchors.spec.ts:147:1 › Değişen sayının parçası eşleştirilmez (173ms)
+  ✓   7 tests/anchors.spec.ts:163:1 › Düzenleyici içeriği, gizli alanlar ve PagePins arayüzü yakalanmaz (218ms)
+  ✓   8 tests/anchors.spec.ts:183:1 › Fotoğraf ve değişen fiyat noktaları iç kaydırma ve dar ekranda öğeyi izler (220ms)
+  ✓   9 tests/anchors.spec.ts:222:1 › Serbest nokta belge koordinatlarını kullanır, kayıp hedef rastgele taşınmaz (182ms)
+  ✓  10 tests/anchors.spec.ts:238:1 › İçe aktarmada seçici, uzun alıntı, fazladan alan ve geçersiz sayılar reddedilir (120ms)
+  ✓  11 tests/anchors.spec.ts:260:1 › Aynı sınıf ve test kimliği taşıyan kartın silinmesi diğer kartı hedef yapmaz (158ms)
+  ✓  12 tests/anchors.spec.ts:279:1 › Uzun akışta ilgisiz metinler taranmaz, değişen hedef tekrar değerlendirilir (243ms)
+  ✓  13 tests/anchors.spec.ts:330:1 › Ekrandan uzak, çizimi ertelenmiş öğeye metin aralığıyla erişilir (182ms)
+  ✓  14 tests/anchors.spec.ts:349:1 › Tek kalan kısa alıntı tüm bağlam değişmişse başka paragrafa taşınmaz (150ms)
+
+  ✓  15 tests/checklist.spec.ts:4:1 › Checklist conversion, rapid keyboard toggles, undo, card and dashboard persistence (5.8s)
+
+  ✓  16 tests/checklist.spec.ts:49:1 › Empty checklist, Enter continuation, mixed text, literal HTML, editing and failing writes (5.2s)
+Marker center movement in CSS pixels 0.00006291359902370698
+  ✓  17 tests/checklist.spec.ts:97:1 › Minimized pin stays on target for the whole opening animation (4.6s)
+
+  ✓  18 tests/compare.spec.ts:18:1 › Select across filters, tag, compare two listings, align criteria, reorder, export Markdown and revisit (9.7s)
+
+  ✓  19 tests/compare.spec.ts:114:1 › Checklist editor and task inbox update the original page without navigation or dropped lines (5.8s)
+
+  ✓  20 tests/compare.spec.ts:160:1 › Comparison enforces 2–4 distinct sources, handles keyboard selection and narrow screens (1.9s)
+
+  ✓  21 tests/compare.spec.ts:206:1 › Bulk tag rejects a concurrent edit and rolls back every card before a fresh attempt (5.2s)
+
+  ✓  22 tests/ink.spec.ts:4:1 › Nested inline highlights, overlap, undo, card attachment, no mutation of host text (5.8s)
+
+  ✓  23 tests/ink.spec.ts:57:1 › Chat SPA, repeat messages, streaming, nesting, history, composer and reattachment (8.1s)
+
+  ✓  24 tests/ink.spec.ts:141:1 › Hostile CSS, browser zoom, editable fields, normal typing, links and free point mode (6.2s)
+
+  ✓  25 tests/ink.spec.ts:193:1 › Fallback rectangles without Highlight API and selection keyboard navigation (3.4s)
+  ✓  26 tests/library.spec.ts:91:1 › Dashboard filters, tags, sorting, favorite, trash, restore, edit, backup validation and round trip (5.4s)
+
+  ✓  27 tests/library.spec.ts:202:1 › Delayed target navigation, no normal auto-scroll, live editing, worker restart, permissionless destination (9.2s)
+PERF {"records":1200,"importMs":548,"searchMs":33,"chatMessages":659,"reloadToHighlightMs":112}
+  ✓  28 tests/library.spec.ts:274:1 › Large library import, Turkish search and long-chat restoration timing (3.9s)
+
+  ✓  29 tests/paper.spec.ts:5:1 › Native popup, temporary mode, denial, grant, revocation, protected tab (9.2s)
+
+  ✓  30 tests/paper.spec.ts:49:1 › Price card, drag, resize, recolor, reflow, collapse, hide, undo, browser restart (8.4s)
+
+  ✓  31 tests/presentation.spec.ts:4:1 › Presentation mode masks all pages, popup and dashboard including a live editor, respects prior visibility (8.0s)
+
+  ✓  32 tests/presentation.spec.ts:84:1 › Temporary annotations remain masked after worker restart, presentation ends on browser restart (3.8s)
+A: site permission enabled, one sticky note and one highlight saved.
+B: same extension and URL, empty storage, no A permission. Saved B note in temporary mode.
+A after relaunch: restored A note, highlight and permission. No B note.
+B after relaunch: no auto grant. Explicit activation restored only B note, no highlights.
+  ✓  33 tests/profiles.spec.ts:4:1 › Two Chrome profiles keep notes, highlights and site grants independent on the same URL after relaunch (6.9s)
+
+  ✓  34 tests/reliability.spec.ts:4:1 › Failure recovery preserves latest draft and immediate navigation keeps the final keystroke (3.8s)
+
+  ✓  35 tests/reliability.spec.ts:52:1 › Two concurrent editors, conflict surfaced, correct stale popup and content scope validation (5.9s)
+
+  ✓  36 tests/reliability.spec.ts:117:1 › Keyboard placement, multiple independent cards, popup index and cross-node gesture (5.8s)
+
+  ✓  37 tests/reliability.spec.ts:166:1 › Synthetic listing and conversation domains, historical slugs, inactive chat, project and SPA isolation (7.7s)
+
+  ✓  38 tests/reliability.spec.ts:218:1 › Lost element fallback, inline retry and manual point repair preserve the same record (13.5s)
+
+  ✓  39 tests/upgrade.spec.ts:9:1 › In-place upgrade from real v1 ZIP keeps ID, site grant, notes, anchors and backward-compatible backups (5.1s)
+
+  39 passed (2.7m)
+No leftover PagePins browser profiles.
+2026-12-26T04:40:14+03:00

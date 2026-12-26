@@ -3,6 +3,9 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import {
   ArrowUpRight,
   Check,
+  ListChecks,
+  Columns2,
+  MonitorOff,
   Download,
   Highlighter,
   LockKeyhole,
@@ -13,6 +16,8 @@ import {
   Upload,
   X,
 } from 'lucide-react'
+import { toggleChecklist, tasks, taskStart, taskContinuation } from '../tasks'
+import './editor.ui.css'
 import { api } from '../api'
 import { MAX_BYTES, makeBackup, parseBackup, splitBackup } from '../backup'
 import { originFor } from '../identity'
@@ -88,12 +93,24 @@ interface ModalProps {
 export function Editor({ pin, close, done }: ModalProps & { pin: Pin }) {
   const [text, setText] = useState(pin.text)
   const [color, setColor] = useState(pin.color)
+  const [undoList, setUndoList] = useState<string>()
+  const asList = text.split('\n').some((row) => taskStart(row) !== undefined)
+  const items = tasks(text)
   const [rawTags, setRawTags] = useState(pin.tags.join(', '))
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const [copied, setCopied] = useState(false)
   const quote = getQuote(pin)
   const textarea = useRef<HTMLTextAreaElement>(null)
+  const caret = useRef<number | undefined>(undefined)
+  useLayoutEffect(() => {
+    const el = textarea.current
+    if (!el || caret.current === undefined) return
+    el.focus({ preventScroll: true })
+    el.setSelectionRange(caret.current, caret.current)
+    if (caret.current === el.value.length) el.scrollTop = el.scrollHeight
+    caret.current = undefined
+  }, [text])
   useEffect(() => {
     textarea.current?.focus({ preventScroll: true })
   }, [])
@@ -164,14 +181,56 @@ export function Editor({ pin, close, done }: ModalProps & { pin: Pin }) {
               maxLength={MAX_TEXT}
               placeholder={quote ? 'Bu vurguya bir not ekleyin…' : 'Notunuzu yazın…'}
               onChange={(e) => {
+                setUndoList(undefined)
                 setText(e.target.value)
                 setCopied(false)
               }}
               onKeyDown={(e) => {
-                if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') save()
+                if (e.key !== 'Enter' || e.nativeEvent.isComposing) return
+                if (e.ctrlKey || e.metaKey) {
+                  e.preventDefault()
+                  return void save()
+                }
+                if (e.shiftKey || e.altKey) return
+                const el = e.currentTarget
+                const edit = taskContinuation(el.value, el.selectionStart, el.selectionEnd)
+                if (!edit) return
+                e.preventDefault()
+                if (el.value.length + edit.insert.length - (edit.end - edit.start) > MAX_TEXT)
+                  return setError('Notta yeni madde için yeterli yer yok.')
+                // Let React commit the value so backspacing over a new item
+                // cannot leave the editor's model one keystroke behind.
+                caret.current = edit.start + edit.insert.length
+                setUndoList(undefined)
+                setCopied(false)
+                setText(el.value.slice(0, edit.start) + edit.insert + el.value.slice(edit.end))
               }}
             />
           </label>
+          <div className="note-format">
+            <button
+              type="button"
+              onClick={() => {
+                const next = undoList ?? toggleChecklist(text)
+                if (next.length > MAX_TEXT) return setError('Liste için yeterli alan yok. Notu kısaltın.')
+                setUndoList(undoList === undefined ? text : undefined)
+                setError('')
+                setText(next)
+                setCopied(false)
+                caret.current = next.length
+              }}
+            >
+              <ListChecks />
+              {undoList !== undefined ? 'Geri al' : asList ? 'Düz metne çevir' : 'Listeye çevir'}
+            </button>
+            {asList && (
+              <p className="hint">
+                {items.length
+                  ? items.filter((t) => t.done).length + ' / ' + items.length + ' tamamlandı'
+                  : 'İlk maddeyi yazın.'}
+              </p>
+            )}
+          </div>
           {quote && !text.trim() && <p className="hint">Not metni boşsa sayfada yalnızca vurgu görünür.</p>}
           <label>
             Etiketler
@@ -497,11 +556,37 @@ export function Guide({ close }: { close: () => void }) {
           </div>
         </li>
         <li>
+          <ListChecks />
+          <div>
+            <h3>Yapılacakları takip edin</h3>
+            Her işi ayrı bir satıra yazın. Karttaki liste simgesiyle veya düzenleyicide <b>
+              Listeye çevir
+            </b>{' '}
+            ile görev oluşturun. Açık işler <b>Yapılacaklar</b> bölümünde toplanır.
+          </div>
+        </li>
+        <li>
+          <Columns2 />
+          <div>
+            <h3>Seçin ve karşılaştırın</h3>
+            <b>Seç</b> ile iki ila dört farklı sayfadan kayıt işaretleyin. Notlarda ayrı satırlara yazdığınız
+            “Fiyat: 3.950.000 TL” gibi bilgiler yan yana gelir. Seçime ortak etiket ekleyebilir veya kayıtları
+            Markdown dosyası olarak indirebilirsiniz.
+          </div>
+        </li>
+        <li>
+          <MonitorOff />
+          <div>
+            <h3>Sunum modunu açın</h3>
+            Ekran paylaşmadan önce PagePins menüsünden <b>Sunum modu</b>nu açın. Pano ve tüm sayfalardaki
+            notlar bu oturum için gizlenir. Paylaşmaya başlamadan önce ekranı kontrol edin.
+          </div>
+        </li>
+        <li>
           <LockKeyhole />
           <div>
             <h3>Gizliliğinizi koruyun</h3>
-            Notlar bu cihazda şifresiz saklanır. Ekran paylaşmadan önce <b>Bu sayfada göster</b> seçeneğini
-            kapatın. Uzantıyı kaldırmadan önce yedek alın.
+            Notlar bu cihazda şifresiz saklanır. Uzantıyı kaldırmadan önce yedek alın.
           </div>
         </li>
       </ol>

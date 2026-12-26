@@ -63,6 +63,7 @@ export interface TabInfo {
 }
 export type ContentMessage =
   | { type: 'refresh' }
+  | { type: 'presentation'; enabled: boolean }
   | { type: 'stop'; origins?: string[] }
   | { type: 'mode'; mode: Mode }
   | { type: 'jump'; id: string; rebind: boolean }

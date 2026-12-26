@@ -1,6 +1,6 @@
 {
   "name": "pagepins",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -12,10 +12,12 @@
     "lint": "eslint src tests scripts",
     "test": "node --import tsx --test tests/*.test.ts",
     "e2e": "sh scripts/e2e.sh",
+    "isolated": "bash scripts/isolated.sh",
     "demo": "node scripts/demo.mjs",
     "release": "npm run build && node scripts/package.mjs",
     "verify:zip": "node scripts/verify-package.mjs",
     "format": "prettier --write \"src/**/*.{ts,tsx}\" \"tests/*.ts\" \"scripts/*.mjs\" \"*.ts\" \"demo/demo.js\"",
+    "check:isolated": "npm run lint && npm run typecheck && npm run release && node scripts/audit-assets.mjs && npm run isolated",
     "check": "npm run lint && npm run typecheck && npm test && npm run release && npm run e2e && npm run verify:zip"
   },
   "dependencies": {

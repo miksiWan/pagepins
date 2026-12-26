@@ -3,13 +3,16 @@ import {
   CircleAlert,
   Ellipsis,
   GripHorizontal,
+  ListChecks,
   Minus,
   Palette,
+  Pencil,
   Star,
   StickyNote,
   Trash2,
 } from 'lucide'
 import { MAX_TEXT, papers, type Fields, type Pin } from '../model'
+import { taskContinuation, taskStart, tasks, toggleChecklist, toggleTask, type Task } from '../tasks'
 import { button, clamp, el, icon, swatches, type Surface } from './ui'
 
 export type WriteState = 'pending' | 'failed' | 'saved'
@@ -98,6 +101,12 @@ export class Card {
   })
   private tether = el('div', 'tether')
   private input = el('textarea', 'body')
+  private checklist = button('checklist', 'Kontrol listesine dönüştür', ListChecks, () => this.convertList())
+  private editTasks = button('task-edit', 'Listeyi düzenle', Pencil, () => this.edit())
+  private list = el('div', 'body task-list')
+  private progress = el('span', 'task-progress')
+  private renderedText?: string
+  private undoTask?: { before: string; after: string }
   private status = el('span', 'save-status')
   private retry = button('retry', 'Tekrar dene', CircleAlert, () => this.actions.retry(), true)
   private favorite = button('favorite', 'Favori', Star, () =>
@@ -124,25 +133,52 @@ export class Card {
       this.marker.focus({ preventScroll: true })
     })
     const head = el('div', 'head')
-    head.append(grip, this.favorite, this.palette, collapse)
+    head.append(grip, this.editTasks, this.checklist, this.favorite, this.palette, collapse)
+    this.list.role = 'group'
+    this.list.ariaLabel = 'Kontrol listesi'
+    this.progress.role = 'progressbar'
+    this.progress.ariaLabel = 'Tamamlanan görevler'
+    this.list.addEventListener('change', (event) => {
+      if (!(event.target instanceof HTMLInputElement)) return
+      const before = this.pin.text
+      const after = toggleTask(before, Number(event.target.dataset.line))
+      if (before === after) return
+      // The native checkbox already changed. Keep its focus, keyboard state
+      // and scroll position intact while the optimistic write is pending.
+      this.renderedText = after
+      this.undoTask = { before, after }
+      this.actions.change({ text: after })
+    })
+    this.list.addEventListener('keydown', (event) => {
+      if (
+        (event.ctrlKey || event.metaKey) &&
+        !event.shiftKey &&
+        event.key.toLowerCase() === 'z' &&
+        this.undoTask
+      ) {
+        event.preventDefault()
+        this.undo(this.undoTask)
+      }
+    })
     this.input.placeholder = 'Bir not yazın…'
     this.input.ariaLabel = 'Not metni'
     this.input.maxLength = MAX_TEXT
     this.input.autocomplete = 'off'
     this.input.spellcheck = false
     this.input.addEventListener('input', () => this.actions.change({ text: this.input.value }))
+    this.input.addEventListener('blur', () => this.syncList())
     this.input.addEventListener('keydown', (event) => {
       if (event.isComposing) return
       if (event.key === 'Escape' || (event.key === 'Enter' && (event.ctrlKey || event.metaKey))) {
         event.preventDefault()
         this.input.blur()
-      }
+      } else if (event.key === 'Enter' && !event.shiftKey && !event.altKey) this.continueList(event)
     })
     const remove = button('delete', 'Çöpe taşı', Trash2, this.actions.remove)
     const resize = button('resize', 'Boyutlandır · Sürükleyin veya ok tuşlarını kullanın')
     const foot = el('div', 'foot')
-    foot.append(remove, this.status, this.retry, resize)
-    this.box.append(head, this.input, foot)
+    foot.append(remove, this.progress, this.status, this.retry, resize)
+    this.box.append(head, this.input, this.list, foot)
     this.box.addEventListener('focusin', () => this.raise())
     this.box.addEventListener('pointerdown', () => this.raise())
     this.box.addEventListener('focusout', (e) => {
@@ -159,6 +195,84 @@ export class Card {
     this.surface.mount().append(this.tether, this.box, this.marker)
     this.raise()
     this.update(pin, 'saved')
+  }
+
+  private convertList() {
+    const before = this.pin.text
+    const after = toggleChecklist(before)
+    if (after.length > MAX_TEXT) return this.surface.toast('Liste için yeterli yer yok. Notu biraz kısaltın.')
+    this.actions.change({ text: after })
+    if (!tasks(after).length) this.edit()
+    if (tasks(before).some((task) => task.done)) {
+      this.surface.toast('Liste düz metne dönüştürüldü.', 'Geri al', () => this.undo({ before, after }))
+    }
+  }
+
+  private undo({ before, after }: { before: string; after: string }) {
+    if (!this.box.isConnected || this.pin.text !== after) return
+    this.undoTask = undefined
+    this.actions.change({ text: before })
+    this.focus()
+  }
+
+  private continueList(event: KeyboardEvent) {
+    const { value, selectionStart, selectionEnd } = this.input
+    const edit = taskContinuation(value, selectionStart, selectionEnd)
+    if (!edit) return
+    event.preventDefault()
+    if (value.length + edit.insert.length - (edit.end - edit.start) > MAX_TEXT)
+      return this.surface.toast('Notta yeni madde için yeterli yer yok.')
+    this.input.setRangeText(edit.insert, edit.start, edit.end, 'end')
+    if (selectionEnd === value.length) this.input.scrollTop = this.input.scrollHeight
+    this.actions.change({ text: this.input.value })
+  }
+
+  private syncList(incoming = false) {
+    const text = this.pin.text
+    if (this.undoTask?.after !== text) this.undoTask = undefined
+    const items = tasks(text)
+    const active = items.length > 0 || !!taskStart(text)
+    this.checklist.setAttribute('aria-pressed', String(active))
+    this.checklist.title = active ? 'Düz metne dönüştür' : 'Kontrol listesine dönüştür'
+    this.checklist.ariaLabel = this.checklist.title
+    // Background tabs retain their previous activeElement. A dashboard edit
+    // can turn a focused plaintext note into a checklist while that tab sleeps.
+    const show = items.length > 0 && (incoming || this.surface.root.activeElement !== this.input)
+    this.input.hidden = show
+    this.list.hidden = this.editTasks.hidden = !show
+    this.progress.hidden = !items.length
+    if (!items.length) return
+    const completed = items.filter((item) => item.done).length
+    this.progress.textContent = completed + '/' + items.length
+    this.progress.ariaValueNow = String(completed)
+    this.progress.ariaValueMax = String(items.length)
+    this.progress.title =
+      this.progress.ariaValueText = `${items.length} görevden ${completed} tanesi tamamlandı`
+    this.progress.style.setProperty('--done', (completed / items.length) * 100 + '%')
+    if (show && this.renderedText !== text) this.renderList(text, items)
+  }
+
+  private renderList(text: string, items: Task[]) {
+    const fragment = document.createDocumentFragment()
+    const rows = text.split(/\r?\n/)
+    let line = 0
+    const prose = (end: number) => {
+      if (end > line) fragment.append(el('div', 'task-copy', rows.slice(line, end).join('\n')))
+    }
+    for (const item of items) {
+      prose(item.line)
+      const row = el('label', 'task-row')
+      const check = el('input', 'task-check')
+      check.type = 'checkbox'
+      check.checked = item.done
+      check.dataset.line = row.dataset.line = String(item.line)
+      row.append(check, el('span', '', item.label))
+      fragment.append(row)
+      line = item.line + 1
+    }
+    prose(rows.length)
+    this.list.replaceChildren(fragment)
+    this.renderedText = text
   }
 
   private showColors(open: boolean) {
@@ -230,10 +344,13 @@ export class Card {
   }
 
   update(pin: Pin, state: WriteState) {
+    const changed = !this.state || this.pin.text !== pin.text
     this.pin = pin
     for (const target of [this.box, this.marker, this.tether])
       target.style.setProperty('--paper', papers[pin.color])
-    if (this.input.value !== pin.text) this.input.value = pin.text
+    const incoming = changed && this.input.value !== pin.text
+    if (incoming) this.input.value = pin.text
+    if (changed) this.syncList(incoming)
     this.favorite.setAttribute('aria-pressed', String(pin.favorite))
     if (state !== this.state) {
       this.state = state
@@ -272,7 +389,9 @@ export class Card {
           : avoid.left - marker - 4
         : x + 4
       const markerY = markerX < 4 ? (avoid?.top ?? y) - marker : y - marker / 2
-      this.marker.style.transform = `translate(${clamp(markerX, 4, vw - marker - 6)}px,${clamp(markerY, 4, vh - marker - 6)}px)`
+      // Individual translate applies outside the entrance scale. Scaling a
+      // transform: translate(...) would move the hit area across the page.
+      this.marker.style.translate = `${clamp(markerX, 4, vw - marker - 6)}px ${clamp(markerY, 4, vh - marker - 6)}px`
       return
     }
     const width = Math.min(Math.max(pin.width, minWidth), vw - 16)
@@ -323,9 +442,16 @@ export class Card {
 
   focus() {
     this.raise()
-    const target = this.pin.minimized ? this.marker : this.input
-    target.focus({ preventScroll: true })
-    if (!this.pin.minimized) this.input.setSelectionRange(this.input.value.length, this.input.value.length)
+    if (this.pin.minimized) this.marker.focus({ preventScroll: true })
+    else if (!this.list.hidden) this.editTasks.focus({ preventScroll: true })
+    else this.edit()
+  }
+
+  private edit() {
+    this.list.hidden = this.editTasks.hidden = true
+    this.input.hidden = false
+    this.input.focus({ preventScroll: true })
+    this.input.setSelectionRange(this.input.value.length, this.input.value.length)
   }
 
   lock(value: boolean) {

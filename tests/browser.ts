@@ -13,7 +13,7 @@ export const card = '.card:not([hidden])'
 export const marker = '.pin:not([hidden])'
 export const host = '[data-pagepins-host]'
 export const keys = (...args: string[]) => execFileSync('python3', ['tests/keys.py', ...args])
-const extension = resolve(process.env.PAGEPINS_BUILD ?? 'dist')
+export const extension = resolve(process.env.PAGEPINS_BUILD ?? 'dist')
 
 export class Run {
   path = ''
@@ -24,9 +24,10 @@ export class Run {
   errors: string[] = []
   requests: string[] = []
   syntheticOrigins = new Set<string>()
-  async start(path = this.path) {
+  constructor(private readonly build = extension) {}
+  async start() {
     if (!process.env.PAGEPINS_XVFB) throw new Error('Use npm run e2e inside the disposable Xvfb wrapper.')
-    this.path = path || (await mkdtemp(join(tmpdir(), 'pagepins-test-')))
+    this.path ||= await mkdtemp(join(tmpdir(), 'pagepins-test-'))
     const ctx = (this.context = await chromium.launchPersistentContext(this.path, {
       channel: 'chromium',
       headless: false,
@@ -34,8 +35,8 @@ export class Run {
       colorScheme: 'light',
       viewport: { width: 1440, height: 900 },
       args: [
-        '--disable-extensions-except=' + extension,
-        '--load-extension=' + extension,
+        '--disable-extensions-except=' + this.build,
+        '--load-extension=' + this.build,
         '--disable-background-networking',
         '--no-first-run',
       ],

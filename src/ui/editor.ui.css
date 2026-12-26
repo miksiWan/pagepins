@@ -1,0 +1,5 @@
+.editor .note-format { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+.note-format button { display: flex; align-items: center; gap: 6px; color: var(--accent); background: var(--accent-tint); font-size: 12px; font-weight: 590; border-radius: 8px; padding: 5px 9px; }
+.note-format button:hover { box-shadow: inset 0 0 0 1px var(--accent); }
+.note-format .lucide { width: 14px; height: 14px; }
+.note-format .hint { margin: 0; flex: 1 0 140px; }

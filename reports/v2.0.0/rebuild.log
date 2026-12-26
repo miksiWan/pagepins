@@ -1,0 +1,31 @@
+Clean checkout of staged sources
+v26.4.0
+11.17.0
+
+added 123 packages in 2s
+
+> pagepins@2.0.0 release
+> npm run build && node scripts/package.mjs
+
+
+> pagepins@2.0.0 build
+> node scripts/build.mjs
+
+
+  dist/content.js  55.6kb
+  dist/worker.js   16.3kb
+
+⚡ Done in 286ms
+
+  dist/dashboard.js                             290.2kb
+  dist/popup.js                                 230.9kb
+  dist/fonts/inter-latin-ext-wght-normal.woff2   79.9kb
+  dist/fonts/inter-latin-wght-normal.woff2       45.5kb
+  dist/dashboard.css                             31.1kb
+  dist/popup.css                                  6.5kb
+
+⚡ Done in 333ms
+release/pagepins-v2.0.0.zip 357264 bytes, 16 files verified 9507b44a00df93edb6c68becc0432a0e46f36723f4aa42e65f0a60e7fe10f7f2
+File count 16 ZIP byte length 357264 manifest PagePins 2.0.0 icons and references OK
+SHA-256 9507b44a00df93edb6c68becc0432a0e46f36723f4aa42e65f0a60e7fe10f7f2
+Rebuilt dist and ZIP are byte-identical

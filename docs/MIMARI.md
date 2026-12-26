@@ -20,6 +20,14 @@
 | `src/dashboard.tsx`, `src/popup.tsx`, `src/ui/` | React tabanlı yönetim panosu, ayarlar ve sayfa dizini |
 | `src/backup.ts` | JSON v1, alan doğrulama, bölümlere ayırma ve çakışma kontrolü |
 
+### 2.0 veri akışı
+
+- `src/tasks.ts` görevlerin kaynak metindeki satır numarasını korur. Başında `- [ ]` veya `- [x]` bulunan maddelerle normal metin aynı kartta yer alabilir. Bir onay kutusu yalnızca o satırdaki durum karakterini değiştirir. Sayfa ve pano aynı ayrıştırıcıyı, Enter davranışını ve yazma sözleşmesini kullanır.
+- `src/ui/bulk.tsx` seçimleri kayıt kimliğiyle tutan panoya bağlıdır. Filtre değişikliği seçimleri sıfırlamaz. Çöpe giden kart seçimden çıkar. `tag` isteği yalnızca kayıt kimliği, revizyon ve ortak etiketi taşır. Tek IndexedDB işleminde bir çakışma, eksik kayıt veya dolu etiket dizisi varsa hepsi geri alınır.
+- `src/export.ts` seçili not ve vurguları `page.key` ile gruplar. `src/ui/compare.tsx` seçimin anlık kopyasını açar. Ölçütler yalnızca kullanıcının metnindeki kısa başlık ve değer çiftlerinden çıkarılır. Birden fazla değer korunur. Kaynaklar ve etiketler HTML olarak yorumlanmaz. Dışa aktarılan metnin bağlantı işaretleri kaçış karakterleriyle yazılır. Kaynak URL’leri yeniden denetlenir.
+- `src/ui/presentation.tsx` pano ve araç çubuğu için oturum bilgisini bekler. Sunumda eski düzenleyicinin taslağı bellekte kalır. `src/worker.ts` sekmelere yalnızca açma veya kapatma bilgisini iletir. Sayfa oturumları önceki okumaları geçersiz kılar, vurguları ve kartları kaldırır. Periyodik tarama veya yeni Chrome izni gerekmez.
+- Uygulama sürümü 2.0.0, IndexedDB şeması 2 ve JSON yedek biçimi 1’dir. Önceki yedekleri ve kimlikleri dönüştürmek gerekmez. Eski kayıtlarda görev biçimine uyan satırlar da kutucuk olarak görünür. Karşılaştırma, seçili kayıtlar ve sütun sırası geçicidir. Tekrar kullanılacak gruplar için ortak etiket saklanabilir.
+
 ### Site erişimi ve gezinme
 
 [Chrome activeTab](https://developer.chrome.com/docs/extensions/develop/concepts/activeTab) ile araç çubuğu veya kısayol üzerinden geçici erişim sağlanır. Otomatik geri yükleme için [isteğe bağlı izin](https://developer.chrome.com/docs/extensions/reference/api/permissions) verildiğinde [scripting API](https://developer.chrome.com/docs/extensions/reference/api/scripting) ilgili siteyi kalıcı betik listesine alır. Liste başlangıçta, kurulumda ve izin değişikliklerinde uzlaştırılır. Erişim kaldırıldığında açık sekmedeki içerik betiği durdurulur.

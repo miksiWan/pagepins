@@ -91,11 +91,13 @@ test('Two concurrent editors, conflict surfaced, correct stale popup and content
             chrome.runtime.sendMessage({ op: 'state', key: location.href + 'wrong' }),
             chrome.runtime.sendMessage({ op: 'restore', pins: [] }),
             chrome.runtime.sendMessage({ op: 'open', id: 'wrong' }),
+            chrome.runtime.sendMessage({ op: 'presentation', enabled: true, key: location.href }),
+            chrome.runtime.sendMessage({ op: 'tag', refs: [], tag: 'Etiket', key: location.href }),
           ]),
       })
       return [stale, ...result!]
     }, home)
-    expect(responses.map((x) => x.ok)).toEqual([false, false, false, false])
+    expect(responses.map((x) => x.ok)).toEqual([false, false, false, false, false, false])
     expect((await r.records())[0].text).toBe('İkinci sekmedeki yeni metin')
     await other.goto('http://localhost:4173/ilan/ev')
     await other.waitForTimeout(250)

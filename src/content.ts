@@ -43,6 +43,10 @@ function start() {
       return
     }
     route()
+    if (msg.type === 'presentation') {
+      if (msg.enabled) current?.conceal()
+      else void current?.refresh()
+    }
     if (msg.type === 'refresh') void current?.refresh()
     if (msg.type === 'mode' || msg.type === 'jump') void current?.refresh(msg)
   }
