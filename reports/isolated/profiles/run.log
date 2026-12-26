@@ -1,0 +1,24 @@
+2026-12-26T03:25:36+03:00
+Host network namespace net:[4026531833]
+Test network namespace net:[4026535236]
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+Empty /home, private /tmp, only loopback, no default route, no host display.
+release/pagepins-v1.0.0.zip: OK
+Package identical to dist. Testing /work/from-zip
+v26.4.0
+Google Chrome for Testing 161.0.8219.4 
+_XSERVTransmkdir: Owner of /tmp/.X11-unix should be set to root
+name of display:    :99
+  dimensions:    1280x1024 pixels (325x260 millimeters)
+
+Running 1 test using 1 worker
+
+A: site permission enabled, one sticky note and one highlight saved.
+B: same extension and URL, empty storage, no A permission. Saved B note in temporary mode.
+A after relaunch: restored A note, highlight and permission. No B note.
+B after relaunch: no auto grant. Explicit activation restored only B note, no highlights.
+  ✓  1 tests/profiles.spec.ts:4:1 › Two Chrome profiles keep notes, highlights and site grants independent on the same URL after relaunch (8.3s)
+
+  1 passed (8.9s)
+No leftover PagePins browser profiles.
+2026-12-26T03:25:45+03:00

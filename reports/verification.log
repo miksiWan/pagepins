@@ -1,0 +1,140 @@
+v26.4.0
+11.17.0
+
+added 123 packages, and audited 124 packages in 3s
+
+35 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+npm warn allow-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn allow-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn allow-scripts
+npm warn allow-scripts Run `npm approve-scripts --allow-scripts-pending` to review, or `npm approve-scripts <pkg>` to allow.
+found 0 vulnerabilities
+Chromium 161.0.8219.4
+
+> pagepins@1.0.0 check
+> npm run lint && npm run typecheck && npm test && npm run release && npm run e2e && npm run verify:zip
+
+
+> pagepins@1.0.0 lint
+> eslint src tests scripts
+
+
+> pagepins@1.0.0 typecheck
+> tsc --noEmit
+
+
+> pagepins@1.0.0 test
+> node --import tsx --test tests/*.test.ts
+
+✔ only known tracking parameters and ordinary page fragments are discarded (2.734958ms)
+✔ Sahibinden listing IDs apply to exact detail routes only (0.387727ms)
+✔ conversation route adapters reject unstable chats and isolate separate IDs (0.403529ms)
+✔ credentials, auth URLs and privileged schemes are excluded (0.24562ms)
+✔ inbox hash routes and broken encoded parameters cannot leak notes or credentials (0.226267ms)
+✔ strict writes, independent pages and field-level concurrency (13.249188ms)
+✔ trash with undo, rev-checked permanent deletion and visibility through reconnect (4.106435ms)
+✔ backup round trip preserves existing records and rejects malformed imports before committing (4.155934ms)
+✔ version 1 database upgrades without losing annotations (1.707959ms)
+✔ stale optimistic values at current revision cannot erase concurrent text (0.902016ms)
+✔ large UTF-8 libraries split before byte and record limits and preserve every ID (414.837632ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 611.525168
+
+> pagepins@1.0.0 release
+> npm run build && node scripts/package.mjs
+
+
+> pagepins@1.0.0 build
+> node scripts/build.mjs
+
+
+  dist/content.js  49.4kb
+  dist/worker.js   14.5kb
+
+⚡ Done in 263ms
+
+  dist/dashboard.js                             264.9kb
+  dist/popup.js                                 228.4kb
+  dist/fonts/inter-latin-ext-wght-normal.woff2   79.9kb
+  dist/fonts/inter-latin-wght-normal.woff2       45.5kb
+  dist/dashboard.css                             18.7kb
+  dist/popup.css                                  5.7kb
+
+⚡ Done in 327ms
+release/pagepins-v1.0.0.zip 342337 bytes, 16 files verified 8e4c8e7e9bcbb79fd70548edfe2c0e6f2443248a4e4da0e24b97149c438d627d
+
+> pagepins@1.0.0 e2e
+> sh scripts/e2e.sh
+
+
+Running 28 tests using 1 worker
+
+  ✓   1 tests/anchors.spec.ts:20:1 › İç içe metin, emoji, Türkçe ve NBSP biçim değişiminde korunur (229ms)
+  ✓   2 tests/anchors.spec.ts:51:1 › Tüm olası satır içi aralıklar düğüm ve boşluk sınırlarında geri çevrilebilir (131ms)
+  ✓   3 tests/anchors.spec.ts:79:1 › Paragraflar, kod satırları ve satır sonları arasında seçim (126ms)
+  ✓   4 tests/anchors.spec.ts:96:1 › Aynı cümle başka mesajda görünse bile mesaj kimliği değiştirilemez (142ms)
+  ✓   5 tests/anchors.spec.ts:119:1 › Bağlamla ayrıştırılan tekrarlar, gerçek belirsizlik ve kayıp içerik (132ms)
+  ✓   6 tests/anchors.spec.ts:147:1 › Değişen sayının parçası eşleştirilmez (151ms)
+  ✓   7 tests/anchors.spec.ts:163:1 › Düzenleyici içeriği, gizli alanlar ve PagePins arayüzü yakalanmaz (127ms)
+  ✓   8 tests/anchors.spec.ts:183:1 › Fotoğraf ve değişen fiyat noktaları iç kaydırma ve dar ekranda öğeyi izler (138ms)
+  ✓   9 tests/anchors.spec.ts:222:1 › Serbest nokta belge koordinatlarını kullanır, kayıp hedef rastgele taşınmaz (127ms)
+  ✓  10 tests/anchors.spec.ts:238:1 › İçe aktarmada seçici, uzun alıntı, fazladan alan ve geçersiz sayılar reddedilir (117ms)
+  ✓  11 tests/anchors.spec.ts:260:1 › Aynı sınıf ve test kimliği taşıyan kartın silinmesi diğer kartı hedef yapmaz (155ms)
+  ✓  12 tests/anchors.spec.ts:279:1 › Uzun akışta ilgisiz metinler taranmaz, değişen hedef tekrar değerlendirilir (232ms)
+  ✓  13 tests/anchors.spec.ts:330:1 › Ekrandan uzak, çizimi ertelenmiş öğeye metin aralığıyla erişilir (170ms)
+  ✓  14 tests/anchors.spec.ts:349:1 › Tek kalan kısa alıntı tüm bağlam değişmişse başka paragrafa taşınmaz (123ms)
+
+  ✓  15 tests/ink.spec.ts:4:1 › Nested inline highlights, overlap, undo, card attachment, no mutation of host text (5.5s)
+
+  ✓  16 tests/ink.spec.ts:57:1 › Chat SPA, repeat messages, streaming, nesting, history, composer and reattachment (6.7s)
+
+  ✓  17 tests/ink.spec.ts:141:1 › Hostile CSS, browser zoom, editable fields, normal typing, links and free point mode (5.4s)
+
+  ✓  18 tests/ink.spec.ts:193:1 › Fallback rectangles without Highlight API and selection keyboard navigation (3.2s)
+  ✓  19 tests/library.spec.ts:91:1 › Dashboard filters, tags, sorting, favorite, trash, restore, edit, backup validation and round trip (5.1s)
+
+  ✓  20 tests/library.spec.ts:202:1 › Delayed target navigation, no normal auto-scroll, live editing, worker restart, permissionless destination (9.2s)
+PERF {"records":1200,"importMs":633,"searchMs":35,"chatMessages":659,"reloadToHighlightMs":93}
+  ✓  21 tests/library.spec.ts:274:1 › Large library import, Turkish search and long-chat restoration timing (4.4s)
+
+  ✓  22 tests/paper.spec.ts:5:1 › Native popup, temporary mode, denial, grant, revocation, protected tab (8.8s)
+
+  ✓  23 tests/paper.spec.ts:49:1 › Price card, drag, resize, recolor, reflow, collapse, hide, undo, browser restart (8.5s)
+
+  ✓  24 tests/reliability.spec.ts:4:1 › Failure recovery preserves latest draft and immediate navigation keeps the final keystroke (4.1s)
+
+  ✓  25 tests/reliability.spec.ts:52:1 › Two concurrent editors, conflict surfaced, correct stale popup and content scope validation (6.3s)
+
+  ✓  26 tests/reliability.spec.ts:115:1 › Keyboard placement, multiple independent cards, popup index and cross-node gesture (5.7s)
+
+  ✓  27 tests/reliability.spec.ts:164:1 › Synthetic listing and conversation domains, historical slugs, inactive chat, project and SPA isolation (7.4s)
+
+  ✓  28 tests/reliability.spec.ts:216:1 › Lost element fallback, inline retry and manual point repair preserve the same record (13.3s)
+
+  28 passed (1.6m)
+
+> pagepins@1.0.0 verify:zip
+> node scripts/verify-package.mjs
+
+Extracted ZIP verified against dist, 16 files
+
+Running 3 tests using 1 worker
+
+
+  ✓  1 tests/ink.spec.ts:57:1 › Chat SPA, repeat messages, streaming, nesting, history, composer and reattachment (7.9s)
+
+  ✓  2 tests/paper.spec.ts:49:1 › Price card, drag, resize, recolor, reflow, collapse, hide, undo, browser restart (9.5s)
+
+  ✓  3 tests/reliability.spec.ts:164:1 › Synthetic listing and conversation domains, historical slugs, inactive chat, project and SPA isolation (7.3s)
+
+  3 passed (25.3s)
+release/pagepins-v1.0.0.zip: OK

@@ -1,0 +1,12 @@
+
+> pagepins@1.0.0 e2e
+> sh scripts/e2e.sh --reporter=list tests/library.spec.ts -g Dashboard filters|Delayed target
+
+
+Running 2 tests using 1 worker
+
+  ✓  1 tests/library.spec.ts:91:1 › Dashboard filters, tags, sorting, favorite, trash, restore, edit, backup validation and round trip (7.9s)
+
+  ✓  2 tests/library.spec.ts:202:1 › Delayed target navigation, no normal auto-scroll, live editing, worker restart, permissionless destination (13.4s)
+
+  2 passed (22.2s)

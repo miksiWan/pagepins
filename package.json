@@ -1,0 +1,45 @@
+{
+  "name": "pagepins",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.15"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src tests scripts",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "e2e": "sh scripts/e2e.sh",
+    "demo": "node scripts/demo.mjs",
+    "release": "npm run build && node scripts/package.mjs",
+    "verify:zip": "node scripts/verify-package.mjs",
+    "format": "prettier --write \"src/**/*.{ts,tsx}\" \"tests/*.ts\" \"scripts/*.mjs\" \"*.ts\" \"demo/demo.js\"",
+    "check": "npm run lint && npm run typecheck && npm test && npm run release && npm run e2e && npm run verify:zip"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.0",
+    "lucide": "^1.96.0",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
+    "@types/chrome": "^0.3.10",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "fake-indexeddb": "^6.2.9",
+    "fflate": "^0.8.4",
+    "prettier": "^3.10.3",
+    "sharp": "^0.35.6",
+    "tsx": "^4.23.16",
+    "typescript": "5.9",
+    "typescript-eslint": "^8.77.0"
+  }
+}

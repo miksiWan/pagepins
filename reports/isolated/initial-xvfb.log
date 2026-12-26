@@ -1,0 +1,652 @@
+2026-12-26T03:24:43+03:00
+Host network namespace net:[4026531833]
+Test network namespace net:[4026534216]
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+Empty /home, private /tmp, only loopback, no default route, no host display.
+release/pagepins-v1.0.0.zip: OK
+Package identical to dist. Testing /work/from-zip
+v26.4.0
+Google Chrome for Testing 161.0.8219.4 
+✔ only known tracking parameters and ordinary page fragments are discarded (2.477051ms)
+✔ Sahibinden listing IDs apply to exact detail routes only (0.363893ms)
+✔ conversation route adapters reject unstable chats and isolate separate IDs (0.374505ms)
+✔ credentials, auth URLs and privileged schemes are excluded (0.193388ms)
+✔ inbox hash routes and broken encoded parameters cannot leak notes or credentials (0.205638ms)
+✔ strict writes, independent pages and field-level concurrency (8.930851ms)
+✔ trash with undo, rev-checked permanent deletion and visibility through reconnect (2.234857ms)
+✔ backup round trip preserves existing records and rejects malformed imports before committing (15.140285ms)
+✔ version 1 database upgrades without losing annotations (1.778411ms)
+✔ stale optimistic values at current revision cannot erase concurrent text (0.902404ms)
+✔ large UTF-8 libraries split before byte and record limits and preserve every ID (345.944201ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 565.253599
+/usr/bin/xvfb-run: 24: awk: not found
+
+Running 28 tests using 1 worker
+
+  ✓   1 tests/anchors.spec.ts:20:1 › İç içe metin, emoji, Türkçe ve NBSP biçim değişiminde korunur (214ms)
+  ✓   2 tests/anchors.spec.ts:51:1 › Tüm olası satır içi aralıklar düğüm ve boşluk sınırlarında geri çevrilebilir (114ms)
+  ✓   3 tests/anchors.spec.ts:79:1 › Paragraflar, kod satırları ve satır sonları arasında seçim (94ms)
+  ✓   4 tests/anchors.spec.ts:96:1 › Aynı cümle başka mesajda görünse bile mesaj kimliği değiştirilemez (102ms)
+  ✓   5 tests/anchors.spec.ts:119:1 › Bağlamla ayrıştırılan tekrarlar, gerçek belirsizlik ve kayıp içerik (87ms)
+  ✓   6 tests/anchors.spec.ts:147:1 › Değişen sayının parçası eşleştirilmez (82ms)
+  ✓   7 tests/anchors.spec.ts:163:1 › Düzenleyici içeriği, gizli alanlar ve PagePins arayüzü yakalanmaz (77ms)
+  ✓   8 tests/anchors.spec.ts:183:1 › Fotoğraf ve değişen fiyat noktaları iç kaydırma ve dar ekranda öğeyi izler (89ms)
+  ✓   9 tests/anchors.spec.ts:222:1 › Serbest nokta belge koordinatlarını kullanır, kayıp hedef rastgele taşınmaz (92ms)
+  ✓  10 tests/anchors.spec.ts:238:1 › İçe aktarmada seçici, uzun alıntı, fazladan alan ve geçersiz sayılar reddedilir (82ms)
+  ✓  11 tests/anchors.spec.ts:260:1 › Aynı sınıf ve test kimliği taşıyan kartın silinmesi diğer kartı hedef yapmaz (86ms)
+  ✓  12 tests/anchors.spec.ts:279:1 › Uzun akışta ilgisiz metinler taranmaz, değişen hedef tekrar değerlendirilir (133ms)
+  ✓  13 tests/anchors.spec.ts:330:1 › Ekrandan uzak, çizimi ertelenmiş öğeye metin aralığıyla erişilir (98ms)
+  ✓  14 tests/anchors.spec.ts:349:1 › Tek kalan kısa alıntı tüm bağlam değişmişse başka paragrafa taşınmaz (84ms)
+  ✘  15 tests/ink.spec.ts:4:1 › Nested inline highlights, overlap, undo, card attachment, no mutation of host text (53ms)
+  ✘  16 tests/ink.spec.ts:57:1 › Chat SPA, repeat messages, streaming, nesting, history, composer and reattachment (65ms)
+  ✘  17 tests/ink.spec.ts:141:1 › Hostile CSS, browser zoom, editable fields, normal typing, links and free point mode (59ms)
+  ✘  18 tests/ink.spec.ts:193:1 › Fallback rectangles without Highlight API and selection keyboard navigation (54ms)
+  ✘  19 tests/library.spec.ts:91:1 › Dashboard filters, tags, sorting, favorite, trash, restore, edit, backup validation and round trip (52ms)
+  ✘  20 tests/library.spec.ts:202:1 › Delayed target navigation, no normal auto-scroll, live editing, worker restart, permissionless destination (56ms)
+  ✘  21 tests/library.spec.ts:274:1 › Large library import, Turkish search and long-chat restoration timing (60ms)
+  ✘  22 tests/paper.spec.ts:5:1 › Native popup, temporary mode, denial, grant, revocation, protected tab (56ms)
+  ✘  23 tests/paper.spec.ts:49:1 › Price card, drag, resize, recolor, reflow, collapse, hide, undo, browser restart (54ms)
+  ✘  24 tests/reliability.spec.ts:4:1 › Failure recovery preserves latest draft and immediate navigation keeps the final keystroke (59ms)
+  ✘  25 tests/reliability.spec.ts:52:1 › Two concurrent editors, conflict surfaced, correct stale popup and content scope validation (61ms)
+  ✘  26 tests/reliability.spec.ts:115:1 › Keyboard placement, multiple independent cards, popup index and cross-node gesture (54ms)
+  ✘  27 tests/reliability.spec.ts:164:1 › Synthetic listing and conversation domains, historical slugs, inactive chat, project and SPA isolation (55ms)
+  ✘  28 tests/reliability.spec.ts:216:1 › Lost element fallback, inline retry and manual point repair preserve the same record (58ms)
+
+
+  1) tests/ink.spec.ts:4:1 › Nested inline highlights, overlap, undo, card attachment, no mutation of host text 
+
+    Error: browserType.launchPersistentContext: Target page, context or browser has been closed
+    Browser logs:
+
+    ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like you launched a headed browser without having a XServer running.                     ║
+    ║ Set either 'headless: true' or use 'xvfb-run <your-playwright-app>' before running Playwright. ║
+    ║                                                                                                ║
+    ║ <3 Playwright Team                                                                             ║
+    ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+    Call log:
+      - <launching> /opt/pw/chromium-1260/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,SuppressFullscreenFromUnfocusedView,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --optimization-guide-performance-class=8 --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --no-sandbox --disable-extensions-except=/work/from-zip --load-extension=/work/from-zip --disable-background-networking --no-first-run --user-data-dir=/tmp/pagepins-test-L2Epch --remote-debugging-pipe about:blank
+      - <launched> pid=890
+      - [pid=890][err] [890:906:1226/032450.076090:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+      - [pid=890][err] [890:906:1226/032450.076161:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+      - [pid=890][err] [890:890:1226/032450.076860:ERROR:ui/ozone/platform/x11/ozone_platform_x11.cc:259] Missing X server or $DISPLAY
+      - [pid=890][err] [890:890:1226/032450.076874:ERROR:ui/aura/env.cc:262] The platform failed to initialize.  Exiting.
+      - [pid=890] <gracefully close start>
+      - [pid=890] <kill>
+      - [pid=890] <will force kill>
+      - [pid=890] <process did exit: exitCode=1, signal=null>
+      - [pid=890] starting temporary directories cleanup
+      - [pid=890] finished temporary directories cleanup
+      - [pid=890] <gracefully close end>
+
+
+       at browser.ts:30
+
+      28 |     if (!process.env.PAGEPINS_XVFB) throw new Error('Use npm run e2e inside the disposable Xvfb wrapper.')
+      29 |     this.path = path || (await mkdtemp(join(tmpdir(), 'pagepins-test-')))
+    > 30 |     const ctx = (this.context = await chromium.launchPersistentContext(this.path, {
+         |                                                ^
+      31 |       channel: 'chromium',
+      32 |       headless: false,
+      33 |       locale: 'tr-TR',
+        at Run.start (/work/tests/browser.ts:30:48)
+        at /work/tests/ink.spec.ts:7:5
+
+    Error Context: test-results/ink-Nested-inline-highligh-62b04-nt-no-mutation-of-host-text/error-context.md
+
+  2) tests/ink.spec.ts:57:1 › Chat SPA, repeat messages, streaming, nesting, history, composer and reattachment 
+
+    Error: browserType.launchPersistentContext: Target page, context or browser has been closed
+    Browser logs:
+
+    ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like you launched a headed browser without having a XServer running.                     ║
+    ║ Set either 'headless: true' or use 'xvfb-run <your-playwright-app>' before running Playwright. ║
+    ║                                                                                                ║
+    ║ <3 Playwright Team                                                                             ║
+    ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+    Call log:
+      - <launching> /opt/pw/chromium-1260/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,SuppressFullscreenFromUnfocusedView,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --optimization-guide-performance-class=8 --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --no-sandbox --disable-extensions-except=/work/from-zip --load-extension=/work/from-zip --disable-background-networking --no-first-run --user-data-dir=/tmp/pagepins-test-SlpNum --remote-debugging-pipe about:blank
+      - <launched> pid=925
+      - [pid=925][err] [925:943:1226/032450.473675:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+      - [pid=925][err] [925:943:1226/032450.474055:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+      - [pid=925][err] [925:925:1226/032450.474686:ERROR:ui/ozone/platform/x11/ozone_platform_x11.cc:259] Missing X server or $DISPLAY
+      - [pid=925][err] [925:925:1226/032450.474701:ERROR:ui/aura/env.cc:262] The platform failed to initialize.  Exiting.
+      - [pid=925] <gracefully close start>
+      - [pid=925] <kill>
+      - [pid=925] <will force kill>
+      - [pid=925] <process did exit: exitCode=1, signal=null>
+      - [pid=925] starting temporary directories cleanup
+      - [pid=925] finished temporary directories cleanup
+      - [pid=925] <gracefully close end>
+
+
+       at browser.ts:30
+
+      28 |     if (!process.env.PAGEPINS_XVFB) throw new Error('Use npm run e2e inside the disposable Xvfb wrapper.')
+      29 |     this.path = path || (await mkdtemp(join(tmpdir(), 'pagepins-test-')))
+    > 30 |     const ctx = (this.context = await chromium.launchPersistentContext(this.path, {
+         |                                                ^
+      31 |       channel: 'chromium',
+      32 |       headless: false,
+      33 |       locale: 'tr-TR',
+        at Run.start (/work/tests/browser.ts:30:48)
+        at /work/tests/ink.spec.ts:60:5
+
+    Error Context: test-results/ink-Chat-SPA-repeat-messag-54227-y-composer-and-reattachment/error-context.md
+
+  3) tests/ink.spec.ts:141:1 › Hostile CSS, browser zoom, editable fields, normal typing, links and free point mode 
+
+    Error: browserType.launchPersistentContext: Target page, context or browser has been closed
+    Browser logs:
+
+    ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like you launched a headed browser without having a XServer running.                     ║
+    ║ Set either 'headless: true' or use 'xvfb-run <your-playwright-app>' before running Playwright. ║
+    ║                                                                                                ║
+    ║ <3 Playwright Team                                                                             ║
+    ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+    Call log:
+      - <launching> /opt/pw/chromium-1260/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,SuppressFullscreenFromUnfocusedView,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --optimization-guide-performance-class=8 --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --no-sandbox --disable-extensions-except=/work/from-zip --load-extension=/work/from-zip --disable-background-networking --no-first-run --user-data-dir=/tmp/pagepins-test-CsNmr8 --remote-debugging-pipe about:blank
+      - <launched> pid=959
+      - [pid=959][err] [959:975:1226/032450.800828:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+      - [pid=959][err] [959:975:1226/032450.800926:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+      - [pid=959][err] [959:959:1226/032450.801737:ERROR:ui/ozone/platform/x11/ozone_platform_x11.cc:259] Missing X server or $DISPLAY
+      - [pid=959][err] [959:959:1226/032450.801753:ERROR:ui/aura/env.cc:262] The platform failed to initialize.  Exiting.
+      - [pid=959] <gracefully close start>
+      - [pid=959] <kill>
+      - [pid=959] <will force kill>
+      - [pid=959] <process did exit: exitCode=1, signal=null>
+      - [pid=959] starting temporary directories cleanup
+      - [pid=959] finished temporary directories cleanup
+      - [pid=959] <gracefully close end>
+
+
+       at browser.ts:30
+
+      28 |     if (!process.env.PAGEPINS_XVFB) throw new Error('Use npm run e2e inside the disposable Xvfb wrapper.')
+      29 |     this.path = path || (await mkdtemp(join(tmpdir(), 'pagepins-test-')))
+    > 30 |     const ctx = (this.context = await chromium.launchPersistentContext(this.path, {
+         |                                                ^
+      31 |       channel: 'chromium',
+      32 |       headless: false,
+      33 |       locale: 'tr-TR',
+        at Run.start (/work/tests/browser.ts:30:48)
+        at /work/tests/ink.spec.ts:144:5
+
+    Error Context: test-results/ink-Hostile-CSS-browser-zo-24618-g-links-and-free-point-mode/error-context.md
+
+  4) tests/ink.spec.ts:193:1 › Fallback rectangles without Highlight API and selection keyboard navigation 
+
+    Error: browserType.launchPersistentContext: Target page, context or browser has been closed
+    Browser logs:
+
+    ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like you launched a headed browser without having a XServer running.                     ║
+    ║ Set either 'headless: true' or use 'xvfb-run <your-playwright-app>' before running Playwright. ║
+    ║                                                                                                ║
+    ║ <3 Playwright Team                                                                             ║
+    ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+    Call log:
+      - <launching> /opt/pw/chromium-1260/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,SuppressFullscreenFromUnfocusedView,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --optimization-guide-performance-class=8 --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --no-sandbox --disable-extensions-except=/work/from-zip --load-extension=/work/from-zip --disable-background-networking --no-first-run --user-data-dir=/tmp/pagepins-test-CMhlPY --remote-debugging-pipe about:blank
+      - <launched> pid=993
+      - [pid=993][err] [993:1009:1226/032451.120649:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+      - [pid=993][err] [993:1009:1226/032451.120751:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+      - [pid=993][err] [993:993:1226/032451.121684:ERROR:ui/ozone/platform/x11/ozone_platform_x11.cc:259] Missing X server or $DISPLAY
+      - [pid=993][err] [993:993:1226/032451.121696:ERROR:ui/aura/env.cc:262] The platform failed to initialize.  Exiting.
+      - [pid=993] <gracefully close start>
+      - [pid=993] <kill>
+      - [pid=993] <will force kill>
+      - [pid=993] <process did exit: exitCode=1, signal=null>
+      - [pid=993] starting temporary directories cleanup
+      - [pid=993] finished temporary directories cleanup
+      - [pid=993] <gracefully close end>
+
+
+       at browser.ts:30
+
+      28 |     if (!process.env.PAGEPINS_XVFB) throw new Error('Use npm run e2e inside the disposable Xvfb wrapper.')
+      29 |     this.path = path || (await mkdtemp(join(tmpdir(), 'pagepins-test-')))
+    > 30 |     const ctx = (this.context = await chromium.launchPersistentContext(this.path, {
+         |                                                ^
+      31 |       channel: 'chromium',
+      32 |       headless: false,
+      33 |       locale: 'tr-TR',
+        at Run.start (/work/tests/browser.ts:30:48)
+        at /work/tests/ink.spec.ts:196:5
+
+    Error Context: test-results/ink-Fallback-rectangles-wi-2621d-lection-keyboard-navigation/error-context.md
+
+  5) tests/library.spec.ts:91:1 › Dashboard filters, tags, sorting, favorite, trash, restore, edit, backup validation and round trip 
+
+    Error: browserType.launchPersistentContext: Target page, context or browser has been closed
+    Browser logs:
+
+    ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like you launched a headed browser without having a XServer running.                     ║
+    ║ Set either 'headless: true' or use 'xvfb-run <your-playwright-app>' before running Playwright. ║
+    ║                                                                                                ║
+    ║ <3 Playwright Team                                                                             ║
+    ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+    Call log:
+      - <launching> /opt/pw/chromium-1260/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,SuppressFullscreenFromUnfocusedView,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --optimization-guide-performance-class=8 --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --no-sandbox --disable-extensions-except=/work/from-zip --load-extension=/work/from-zip --disable-background-networking --no-first-run --user-data-dir=/tmp/pagepins-test-HE98fY --remote-debugging-pipe about:blank
+      - <launched> pid=1027
+      - [pid=1027][err] [1027:1044:1226/032451.442982:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+      - [pid=1027][err] [1027:1044:1226/032451.443054:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+      - [pid=1027][err] [1027:1027:1226/032451.443787:ERROR:ui/ozone/platform/x11/ozone_platform_x11.cc:259] Missing X server or $DISPLAY
+      - [pid=1027][err] [1027:1027:1226/032451.443800:ERROR:ui/aura/env.cc:262] The platform failed to initialize.  Exiting.
+      - [pid=1027] <gracefully close start>
+      - [pid=1027] <kill>
+      - [pid=1027] <will force kill>
+      - [pid=1027] <process did exit: exitCode=1, signal=null>
+      - [pid=1027] starting temporary directories cleanup
+      - [pid=1027] finished temporary directories cleanup
+      - [pid=1027] <gracefully close end>
+
+
+       at browser.ts:30
+
+      28 |     if (!process.env.PAGEPINS_XVFB) throw new Error('Use npm run e2e inside the disposable Xvfb wrapper.')
+      29 |     this.path = path || (await mkdtemp(join(tmpdir(), 'pagepins-test-')))
+    > 30 |     const ctx = (this.context = await chromium.launchPersistentContext(this.path, {
+         |                                                ^
+      31 |       channel: 'chromium',
+      32 |       headless: false,
+      33 |       locale: 'tr-TR',
+        at Run.start (/work/tests/browser.ts:30:48)
+        at /work/tests/library.spec.ts:94:5
+
+    Error Context: test-results/library-Dashboard-filters--02951-p-validation-and-round-trip/error-context.md
+
+  6) tests/library.spec.ts:202:1 › Delayed target navigation, no normal auto-scroll, live editing, worker restart, permissionless destination 
+
+    Error: browserType.launchPersistentContext: Target page, context or browser has been closed
+    Browser logs:
+
+    ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like you launched a headed browser without having a XServer running.                     ║
+    ║ Set either 'headless: true' or use 'xvfb-run <your-playwright-app>' before running Playwright. ║
+    ║                                                                                                ║
+    ║ <3 Playwright Team                                                                             ║
+    ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+    Call log:
+      - <launching> /opt/pw/chromium-1260/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,SuppressFullscreenFromUnfocusedView,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --optimization-guide-performance-class=8 --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --no-sandbox --disable-extensions-except=/work/from-zip --load-extension=/work/from-zip --disable-background-networking --no-first-run --user-data-dir=/tmp/pagepins-test-J3iLjp --remote-debugging-pipe about:blank
+      - <launched> pid=1061
+      - [pid=1061][err] [1061:1077:1226/032451.772747:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+      - [pid=1061][err] [1061:1077:1226/032451.772842:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+      - [pid=1061][err] [1061:1061:1226/032451.773172:ERROR:ui/ozone/platform/x11/ozone_platform_x11.cc:259] Missing X server or $DISPLAY
+      - [pid=1061][err] [1061:1061:1226/032451.773180:ERROR:ui/aura/env.cc:262] The platform failed to initialize.  Exiting.
+      - [pid=1061] <gracefully close start>
+      - [pid=1061] <kill>
+      - [pid=1061] <will force kill>
+      - [pid=1061] <process did exit: exitCode=1, signal=null>
+      - [pid=1061] starting temporary directories cleanup
+      - [pid=1061] finished temporary directories cleanup
+      - [pid=1061] <gracefully close end>
+
+
+       at browser.ts:30
+
+      28 |     if (!process.env.PAGEPINS_XVFB) throw new Error('Use npm run e2e inside the disposable Xvfb wrapper.')
+      29 |     this.path = path || (await mkdtemp(join(tmpdir(), 'pagepins-test-')))
+    > 30 |     const ctx = (this.context = await chromium.launchPersistentContext(this.path, {
+         |                                                ^
+      31 |       channel: 'chromium',
+      32 |       headless: false,
+      33 |       locale: 'tr-TR',
+        at Run.start (/work/tests/browser.ts:30:48)
+        at /work/tests/library.spec.ts:205:5
+
+    Error Context: test-results/library-Delayed-target-nav-0a49a--permissionless-destination/error-context.md
+
+  7) tests/library.spec.ts:274:1 › Large library import, Turkish search and long-chat restoration timing 
+
+    Error: browserType.launchPersistentContext: Target page, context or browser has been closed
+    Browser logs:
+
+    ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like you launched a headed browser without having a XServer running.                     ║
+    ║ Set either 'headless: true' or use 'xvfb-run <your-playwright-app>' before running Playwright. ║
+    ║                                                                                                ║
+    ║ <3 Playwright Team                                                                             ║
+    ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+    Call log:
+      - <launching> /opt/pw/chromium-1260/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,SuppressFullscreenFromUnfocusedView,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --optimization-guide-performance-class=8 --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --no-sandbox --disable-extensions-except=/work/from-zip --load-extension=/work/from-zip --disable-background-networking --no-first-run --user-data-dir=/tmp/pagepins-test-oBA4ne --remote-debugging-pipe about:blank
+      - <launched> pid=1095
+      - [pid=1095][err] [1095:1111:1226/032452.094057:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+      - [pid=1095][err] [1095:1111:1226/032452.094307:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+      - [pid=1095][err] [1095:1095:1226/032452.095933:ERROR:ui/ozone/platform/x11/ozone_platform_x11.cc:259] Missing X server or $DISPLAY
+      - [pid=1095][err] [1095:1095:1226/032452.095976:ERROR:ui/aura/env.cc:262] The platform failed to initialize.  Exiting.
+      - [pid=1095] <gracefully close start>
+      - [pid=1095] <kill>
+      - [pid=1095] <will force kill>
+      - [pid=1095] <process did exit: exitCode=1, signal=null>
+      - [pid=1095] starting temporary directories cleanup
+      - [pid=1095] finished temporary directories cleanup
+      - [pid=1095] <gracefully close end>
+
+
+       at browser.ts:30
+
+      28 |     if (!process.env.PAGEPINS_XVFB) throw new Error('Use npm run e2e inside the disposable Xvfb wrapper.')
+      29 |     this.path = path || (await mkdtemp(join(tmpdir(), 'pagepins-test-')))
+    > 30 |     const ctx = (this.context = await chromium.launchPersistentContext(this.path, {
+         |                                                ^
+      31 |       channel: 'chromium',
+      32 |       headless: false,
+      33 |       locale: 'tr-TR',
+        at Run.start (/work/tests/browser.ts:30:48)
+        at /work/tests/library.spec.ts:277:5
+
+    Error Context: test-results/library-Large-library-impo-a3088-ong-chat-restoration-timing/error-context.md
+
+  8) tests/paper.spec.ts:5:1 › Native popup, temporary mode, denial, grant, revocation, protected tab 
+
+    Error: browserType.launchPersistentContext: Target page, context or browser has been closed
+    Browser logs:
+
+    ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like you launched a headed browser without having a XServer running.                     ║
+    ║ Set either 'headless: true' or use 'xvfb-run <your-playwright-app>' before running Playwright. ║
+    ║                                                                                                ║
+    ║ <3 Playwright Team                                                                             ║
+    ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+    Call log:
+      - <launching> /opt/pw/chromium-1260/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,SuppressFullscreenFromUnfocusedView,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --optimization-guide-performance-class=8 --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --no-sandbox --disable-extensions-except=/work/from-zip --load-extension=/work/from-zip --disable-background-networking --no-first-run --user-data-dir=/tmp/pagepins-test-iX0Qxb --remote-debugging-pipe about:blank
+      - <launched> pid=1130
+      - [pid=1130][err] [1130:1146:1226/032452.420137:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+      - [pid=1130][err] [1130:1146:1226/032452.420286:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+      - [pid=1130][err] [1130:1130:1226/032452.420842:ERROR:ui/ozone/platform/x11/ozone_platform_x11.cc:259] Missing X server or $DISPLAY
+      - [pid=1130][err] [1130:1130:1226/032452.420860:ERROR:ui/aura/env.cc:262] The platform failed to initialize.  Exiting.
+      - [pid=1130] <gracefully close start>
+      - [pid=1130] <kill>
+      - [pid=1130] <will force kill>
+      - [pid=1130] <process did exit: exitCode=1, signal=null>
+      - [pid=1130] starting temporary directories cleanup
+      - [pid=1130] finished temporary directories cleanup
+      - [pid=1130] <gracefully close end>
+
+
+       at browser.ts:30
+
+      28 |     if (!process.env.PAGEPINS_XVFB) throw new Error('Use npm run e2e inside the disposable Xvfb wrapper.')
+      29 |     this.path = path || (await mkdtemp(join(tmpdir(), 'pagepins-test-')))
+    > 30 |     const ctx = (this.context = await chromium.launchPersistentContext(this.path, {
+         |                                                ^
+      31 |       channel: 'chromium',
+      32 |       headless: false,
+      33 |       locale: 'tr-TR',
+        at Run.start (/work/tests/browser.ts:30:48)
+        at /work/tests/paper.spec.ts:8:5
+
+    Error Context: test-results/paper-Native-popup-tempora-6df09-nt-revocation-protected-tab/error-context.md
+
+  9) tests/paper.spec.ts:49:1 › Price card, drag, resize, recolor, reflow, collapse, hide, undo, browser restart 
+
+    Error: browserType.launchPersistentContext: Target page, context or browser has been closed
+    Browser logs:
+
+    ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like you launched a headed browser without having a XServer running.                     ║
+    ║ Set either 'headless: true' or use 'xvfb-run <your-playwright-app>' before running Playwright. ║
+    ║                                                                                                ║
+    ║ <3 Playwright Team                                                                             ║
+    ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+    Call log:
+      - <launching> /opt/pw/chromium-1260/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,SuppressFullscreenFromUnfocusedView,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --optimization-guide-performance-class=8 --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --no-sandbox --disable-extensions-except=/work/from-zip --load-extension=/work/from-zip --disable-background-networking --no-first-run --user-data-dir=/tmp/pagepins-test-Fe621E --remote-debugging-pipe about:blank
+      - <launched> pid=1165
+      - [pid=1165][err] [1165:1181:1226/032452.744132:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+      - [pid=1165][err] [1165:1181:1226/032452.744203:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+      - [pid=1165][err] [1165:1165:1226/032452.744930:ERROR:ui/ozone/platform/x11/ozone_platform_x11.cc:259] Missing X server or $DISPLAY
+      - [pid=1165][err] [1165:1165:1226/032452.744939:ERROR:ui/aura/env.cc:262] The platform failed to initialize.  Exiting.
+      - [pid=1165] <gracefully close start>
+      - [pid=1165] <kill>
+      - [pid=1165] <will force kill>
+      - [pid=1165] <process did exit: exitCode=1, signal=null>
+      - [pid=1165] starting temporary directories cleanup
+      - [pid=1165] finished temporary directories cleanup
+      - [pid=1165] <gracefully close end>
+
+
+       at browser.ts:30
+
+      28 |     if (!process.env.PAGEPINS_XVFB) throw new Error('Use npm run e2e inside the disposable Xvfb wrapper.')
+      29 |     this.path = path || (await mkdtemp(join(tmpdir(), 'pagepins-test-')))
+    > 30 |     const ctx = (this.context = await chromium.launchPersistentContext(this.path, {
+         |                                                ^
+      31 |       channel: 'chromium',
+      32 |       headless: false,
+      33 |       locale: 'tr-TR',
+        at Run.start (/work/tests/browser.ts:30:48)
+        at /work/tests/paper.spec.ts:52:5
+
+    Error Context: test-results/paper-Price-card-drag-resi-045e2-e-hide-undo-browser-restart/error-context.md
+
+  10) tests/reliability.spec.ts:4:1 › Failure recovery preserves latest draft and immediate navigation keeps the final keystroke 
+
+    Error: browserType.launchPersistentContext: Target page, context or browser has been closed
+    Browser logs:
+
+    ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like you launched a headed browser without having a XServer running.                     ║
+    ║ Set either 'headless: true' or use 'xvfb-run <your-playwright-app>' before running Playwright. ║
+    ║                                                                                                ║
+    ║ <3 Playwright Team                                                                             ║
+    ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+    Call log:
+      - <launching> /opt/pw/chromium-1260/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,SuppressFullscreenFromUnfocusedView,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --optimization-guide-performance-class=8 --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --no-sandbox --disable-extensions-except=/work/from-zip --load-extension=/work/from-zip --disable-background-networking --no-first-run --user-data-dir=/tmp/pagepins-test-qrmloD --remote-debugging-pipe about:blank
+      - <launched> pid=1199
+      - [pid=1199][err] [1199:1216:1226/032453.069289:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+      - [pid=1199][err] [1199:1216:1226/032453.069555:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+      - [pid=1199][err] [1199:1199:1226/032453.070135:ERROR:ui/ozone/platform/x11/ozone_platform_x11.cc:259] Missing X server or $DISPLAY
+      - [pid=1199][err] [1199:1199:1226/032453.070149:ERROR:ui/aura/env.cc:262] The platform failed to initialize.  Exiting.
+      - [pid=1199] <gracefully close start>
+      - [pid=1199] <kill>
+      - [pid=1199] <will force kill>
+      - [pid=1199] <process did exit: exitCode=1, signal=null>
+      - [pid=1199] starting temporary directories cleanup
+      - [pid=1199] finished temporary directories cleanup
+      - [pid=1199] <gracefully close end>
+
+
+       at browser.ts:30
+
+      28 |     if (!process.env.PAGEPINS_XVFB) throw new Error('Use npm run e2e inside the disposable Xvfb wrapper.')
+      29 |     this.path = path || (await mkdtemp(join(tmpdir(), 'pagepins-test-')))
+    > 30 |     const ctx = (this.context = await chromium.launchPersistentContext(this.path, {
+         |                                                ^
+      31 |       channel: 'chromium',
+      32 |       headless: false,
+      33 |       locale: 'tr-TR',
+        at Run.start (/work/tests/browser.ts:30:48)
+        at /work/tests/reliability.spec.ts:7:5
+
+    Error Context: test-results/reliability-Failure-recove-f383e-n-keeps-the-final-keystroke/error-context.md
+
+  11) tests/reliability.spec.ts:52:1 › Two concurrent editors, conflict surfaced, correct stale popup and content scope validation 
+
+    Error: browserType.launchPersistentContext: Target page, context or browser has been closed
+    Browser logs:
+
+    ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like you launched a headed browser without having a XServer running.                     ║
+    ║ Set either 'headless: true' or use 'xvfb-run <your-playwright-app>' before running Playwright. ║
+    ║                                                                                                ║
+    ║ <3 Playwright Team                                                                             ║
+    ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+    Call log:
+      - <launching> /opt/pw/chromium-1260/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,SuppressFullscreenFromUnfocusedView,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --optimization-guide-performance-class=8 --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --no-sandbox --disable-extensions-except=/work/from-zip --load-extension=/work/from-zip --disable-background-networking --no-first-run --user-data-dir=/tmp/pagepins-test-qbUkWb --remote-debugging-pipe about:blank
+      - <launched> pid=1233
+      - [pid=1233][err] [1233:1250:1226/032453.397870:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+      - [pid=1233][err] [1233:1250:1226/032453.398043:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+      - [pid=1233][err] [1233:1233:1226/032453.398794:ERROR:ui/ozone/platform/x11/ozone_platform_x11.cc:259] Missing X server or $DISPLAY
+      - [pid=1233][err] [1233:1233:1226/032453.398812:ERROR:ui/aura/env.cc:262] The platform failed to initialize.  Exiting.
+      - [pid=1233] <gracefully close start>
+      - [pid=1233] <kill>
+      - [pid=1233] <will force kill>
+      - [pid=1233] <process did exit: exitCode=1, signal=null>
+      - [pid=1233] starting temporary directories cleanup
+      - [pid=1233] finished temporary directories cleanup
+      - [pid=1233] <gracefully close end>
+
+
+       at browser.ts:30
+
+      28 |     if (!process.env.PAGEPINS_XVFB) throw new Error('Use npm run e2e inside the disposable Xvfb wrapper.')
+      29 |     this.path = path || (await mkdtemp(join(tmpdir(), 'pagepins-test-')))
+    > 30 |     const ctx = (this.context = await chromium.launchPersistentContext(this.path, {
+         |                                                ^
+      31 |       channel: 'chromium',
+      32 |       headless: false,
+      33 |       locale: 'tr-TR',
+        at Run.start (/work/tests/browser.ts:30:48)
+        at /work/tests/reliability.spec.ts:55:5
+
+    Error Context: test-results/reliability-Two-concurrent-cd40a-nd-content-scope-validation/error-context.md
+
+  12) tests/reliability.spec.ts:115:1 › Keyboard placement, multiple independent cards, popup index and cross-node gesture 
+
+    Error: browserType.launchPersistentContext: Target page, context or browser has been closed
+    Browser logs:
+
+    ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like you launched a headed browser without having a XServer running.                     ║
+    ║ Set either 'headless: true' or use 'xvfb-run <your-playwright-app>' before running Playwright. ║
+    ║                                                                                                ║
+    ║ <3 Playwright Team                                                                             ║
+    ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+    Call log:
+      - <launching> /opt/pw/chromium-1260/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,SuppressFullscreenFromUnfocusedView,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --optimization-guide-performance-class=8 --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --no-sandbox --disable-extensions-except=/work/from-zip --load-extension=/work/from-zip --disable-background-networking --no-first-run --user-data-dir=/tmp/pagepins-test-dJarw4 --remote-debugging-pipe about:blank
+      - <launched> pid=1267
+      - [pid=1267][err] [1267:1283:1226/032453.726449:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+      - [pid=1267][err] [1267:1283:1226/032453.726532:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+      - [pid=1267][err] [1267:1267:1226/032453.727518:ERROR:ui/ozone/platform/x11/ozone_platform_x11.cc:259] Missing X server or $DISPLAY
+      - [pid=1267][err] [1267:1267:1226/032453.727536:ERROR:ui/aura/env.cc:262] The platform failed to initialize.  Exiting.
+      - [pid=1267] <gracefully close start>
+      - [pid=1267] <kill>
+      - [pid=1267] <will force kill>
+      - [pid=1267] <process did exit: exitCode=1, signal=null>
+      - [pid=1267] starting temporary directories cleanup
+      - [pid=1267] finished temporary directories cleanup
+      - [pid=1267] <gracefully close end>
+
+
+       at browser.ts:30
+
+      28 |     if (!process.env.PAGEPINS_XVFB) throw new Error('Use npm run e2e inside the disposable Xvfb wrapper.')
+      29 |     this.path = path || (await mkdtemp(join(tmpdir(), 'pagepins-test-')))
+    > 30 |     const ctx = (this.context = await chromium.launchPersistentContext(this.path, {
+         |                                                ^
+      31 |       channel: 'chromium',
+      32 |       headless: false,
+      33 |       locale: 'tr-TR',
+        at Run.start (/work/tests/browser.ts:30:48)
+        at /work/tests/reliability.spec.ts:118:5
+
+    Error Context: test-results/reliability-Keyboard-place-8c1b2-ndex-and-cross-node-gesture/error-context.md
+
+  13) tests/reliability.spec.ts:164:1 › Synthetic listing and conversation domains, historical slugs, inactive chat, project and SPA isolation 
+
+    Error: browserType.launchPersistentContext: Target page, context or browser has been closed
+    Browser logs:
+
+    ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like you launched a headed browser without having a XServer running.                     ║
+    ║ Set either 'headless: true' or use 'xvfb-run <your-playwright-app>' before running Playwright. ║
+    ║                                                                                                ║
+    ║ <3 Playwright Team                                                                             ║
+    ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+    Call log:
+      - <launching> /opt/pw/chromium-1260/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,SuppressFullscreenFromUnfocusedView,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --optimization-guide-performance-class=8 --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --no-sandbox --disable-extensions-except=/work/from-zip --load-extension=/work/from-zip --disable-background-networking --no-first-run --user-data-dir=/tmp/pagepins-test-6lK24k --remote-debugging-pipe about:blank
+      - <launched> pid=1301
+      - [pid=1301][err] [1301:1317:1226/032454.057094:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+      - [pid=1301][err] [1301:1317:1226/032454.057183:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+      - [pid=1301][err] [1301:1301:1226/032454.057810:ERROR:ui/ozone/platform/x11/ozone_platform_x11.cc:259] Missing X server or $DISPLAY
+      - [pid=1301][err] [1301:1301:1226/032454.057822:ERROR:ui/aura/env.cc:262] The platform failed to initialize.  Exiting.
+      - [pid=1301] <gracefully close start>
+      - [pid=1301] <kill>
+      - [pid=1301] <will force kill>
+      - [pid=1301] <process did exit: exitCode=1, signal=null>
+      - [pid=1301] starting temporary directories cleanup
+      - [pid=1301] finished temporary directories cleanup
+      - [pid=1301] <gracefully close end>
+
+
+       at browser.ts:30
+
+      28 |     if (!process.env.PAGEPINS_XVFB) throw new Error('Use npm run e2e inside the disposable Xvfb wrapper.')
+      29 |     this.path = path || (await mkdtemp(join(tmpdir(), 'pagepins-test-')))
+    > 30 |     const ctx = (this.context = await chromium.launchPersistentContext(this.path, {
+         |                                                ^
+      31 |       channel: 'chromium',
+      32 |       headless: false,
+      33 |       locale: 'tr-TR',
+        at Run.start (/work/tests/browser.ts:30:48)
+        at /work/tests/reliability.spec.ts:167:5
+
+    Error Context: test-results/reliability-Synthetic-list-dd50d-t-project-and-SPA-isolation/error-context.md
+
+  14) tests/reliability.spec.ts:216:1 › Lost element fallback, inline retry and manual point repair preserve the same record 
+
+    Error: browserType.launchPersistentContext: Target page, context or browser has been closed
+    Browser logs:
+
+    ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like you launched a headed browser without having a XServer running.                     ║
+    ║ Set either 'headless: true' or use 'xvfb-run <your-playwright-app>' before running Playwright. ║
+    ║                                                                                                ║
+    ║ <3 Playwright Team                                                                             ║
+    ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+    Call log:
+      - <launching> /opt/pw/chromium-1260/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,SuppressFullscreenFromUnfocusedView,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --optimization-guide-performance-class=8 --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --no-sandbox --disable-extensions-except=/work/from-zip --load-extension=/work/from-zip --disable-background-networking --no-first-run --user-data-dir=/tmp/pagepins-test-7ZkHKa --remote-debugging-pipe about:blank
+      - <launched> pid=1335
+      - [pid=1335][err] [1335:1351:1226/032454.377339:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+      - [pid=1335][err] [1335:1351:1226/032454.377412:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+      - [pid=1335][err] [1335:1335:1226/032454.378769:ERROR:ui/ozone/platform/x11/ozone_platform_x11.cc:259] Missing X server or $DISPLAY
+      - [pid=1335][err] [1335:1335:1226/032454.378793:ERROR:ui/aura/env.cc:262] The platform failed to initialize.  Exiting.
+      - [pid=1335] <gracefully close start>
+      - [pid=1335] <kill>
+      - [pid=1335] <will force kill>
+      - [pid=1335] <process did exit: exitCode=1, signal=null>
+      - [pid=1335] starting temporary directories cleanup
+      - [pid=1335] finished temporary directories cleanup
+      - [pid=1335] <gracefully close end>
+
+
+       at browser.ts:30
+
+      28 |     if (!process.env.PAGEPINS_XVFB) throw new Error('Use npm run e2e inside the disposable Xvfb wrapper.')
+      29 |     this.path = path || (await mkdtemp(join(tmpdir(), 'pagepins-test-')))
+    > 30 |     const ctx = (this.context = await chromium.launchPersistentContext(this.path, {
+         |                                                ^
+      31 |       channel: 'chromium',
+      32 |       headless: false,
+      33 |       locale: 'tr-TR',
+        at Run.start (/work/tests/browser.ts:30:48)
+        at /work/tests/reliability.spec.ts:219:5
+
+    Error Context: test-results/reliability-Lost-element-f-f3102-ir-preserve-the-same-record/error-context.md
+
+  14 failed
+    tests/ink.spec.ts:4:1 › Nested inline highlights, overlap, undo, card attachment, no mutation of host text 
+    tests/ink.spec.ts:57:1 › Chat SPA, repeat messages, streaming, nesting, history, composer and reattachment 
+    tests/ink.spec.ts:141:1 › Hostile CSS, browser zoom, editable fields, normal typing, links and free point mode 
+    tests/ink.spec.ts:193:1 › Fallback rectangles without Highlight API and selection keyboard navigation 
+    tests/library.spec.ts:91:1 › Dashboard filters, tags, sorting, favorite, trash, restore, edit, backup validation and round trip 
+    tests/library.spec.ts:202:1 › Delayed target navigation, no normal auto-scroll, live editing, worker restart, permissionless destination 
+    tests/library.spec.ts:274:1 › Large library import, Turkish search and long-chat restoration timing 
+    tests/paper.spec.ts:5:1 › Native popup, temporary mode, denial, grant, revocation, protected tab 
+    tests/paper.spec.ts:49:1 › Price card, drag, resize, recolor, reflow, collapse, hide, undo, browser restart 
+    tests/reliability.spec.ts:4:1 › Failure recovery preserves latest draft and immediate navigation keeps the final keystroke 
+    tests/reliability.spec.ts:52:1 › Two concurrent editors, conflict surfaced, correct stale popup and content scope validation 
+    tests/reliability.spec.ts:115:1 › Keyboard placement, multiple independent cards, popup index and cross-node gesture 
+    tests/reliability.spec.ts:164:1 › Synthetic listing and conversation domains, historical slugs, inactive chat, project and SPA isolation 
+    tests/reliability.spec.ts:216:1 › Lost element fallback, inline retry and manual point repair preserve the same record 
+  14 passed (7.5s)

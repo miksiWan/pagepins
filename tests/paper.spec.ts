@@ -1,0 +1,143 @@
+import { test, expect } from '@playwright/test'
+import { Run, origin, home, shot, keys, card, marker, host } from './browser'
+import { papers } from '../src/model'
+
+test('Native popup, temporary mode, denial, grant, revocation, protected tab', async () => {
+  const r = new Run()
+  try {
+    await r.start()
+    const p = r.page
+    await r.openPopup()
+    expect((await r.popup())!.text).toContain('Geçici erişim')
+    await r.popupShot('popup')
+    await r.popupClick('Not bırak')
+    await r.find('.placement')
+    await p.keyboard.press('Escape')
+    await expect.poll(() => r.info('.placement')).toHaveLength(0)
+    await r.place('#price')
+    await p.keyboard.insertText('Geçici erişim')
+    await expect.poll(async () => (await r.records())[0]?.text).toBe('Geçici erişim')
+    await p.reload()
+    await p.waitForTimeout(350)
+    await expect(p.locator(host)).toHaveCount(0)
+    await r.auto(false)
+    await r.find(card)
+    await r.auto()
+    await p.reload()
+    await r.find(card)
+    await r.openPopup()
+    await r.popupShot('popup-with-notes')
+    await r.popupClick('Bu sitede otomatik göster')
+    await expect
+      .poll(() => r.dash.evaluate(async () => (await chrome.scripting.getRegisteredContentScripts()).length))
+      .toBe(0)
+    await expect(p.locator(host)).toHaveCount(0)
+    if (await r.popup()) keys('Escape')
+    await p.reload()
+    await p.waitForTimeout(350)
+    await expect(p.locator(host)).toHaveCount(0)
+    await p.goto('chrome://version/')
+    await r.openPopup('Bu sayfa desteklenmiyor')
+    expect((await r.popup())!.text).toContain('Tüm notlarım')
+    await r.popupClick('Tüm notlarım')
+    await expect.poll(() => r.dash.evaluate(() => document.visibilityState)).toBe('visible')
+  } finally {
+    await r.end()
+  }
+})
+
+test('Price card, drag, resize, recolor, reflow, collapse, hide, undo, browser restart', async () => {
+  const r = new Run()
+  try {
+    await r.start()
+    await r.auto()
+    let p = r.page
+    const before = (await p.locator('#price').boundingBox())!
+    await r.place('#price', true)
+    const message = '3,8 milyona bırakır mı? Aidatı sor.'
+    await p.keyboard.type('3,8 milyona ')
+    await p.keyboard.insertText('bırakır mı? Aidatı sor.')
+    await expect.poll(async () => (await r.records())[0]?.text).toBe(message)
+    await r.find(card + '[data-state=saved]')
+    expect(await p.locator('#price').boundingBox()).toEqual(before)
+    const initial = await r.find(card)
+    await r.drag('.grip', -60, 70)
+    const moved = await r.find(card)
+    expect(Math.abs(moved.y - initial.y - 70)).toBeLessThan(2)
+    expect(Math.abs(moved.x - initial.x + 60)).toBeLessThan(2)
+    await r.drag('.resize', 32, 36)
+    const resized = await r.find(card)
+    expect(resized.width).toBe(initial.width + 32)
+    expect(resized.height).toBe(initial.height + 36)
+    await r.click('.palette')
+    await r.click('.swatch[data-color=lilac]')
+    await expect.poll(async () => (await r.records())[0].color).toBe('lilac')
+    await p.locator('#shift').evaluate((b: HTMLElement) => b.click())
+    const displacement = (await p.locator('#price').boundingBox())!.y - before.y
+    expect(displacement).toBeGreaterThanOrEqual(132)
+    await expect.poll(async () => Math.abs((await r.find(card)).y - resized.y - displacement)).toBeLessThan(2)
+    await p.locator('#change').evaluate((b: HTMLElement) => b.click())
+    await expect(p.locator('#price')).toHaveText('3.890.000 TL')
+    await r.find(card)
+    await r.click('.collapse')
+    await r.find(marker)
+    await p.reload()
+    await r.find(marker)
+    await r.click(marker)
+    expect((await r.find('textarea')).value).toBe(message)
+    expect((await r.find(card)).color).toBe(papers.lilac)
+    await r.click('.delete')
+    await r.click('.toast .undo')
+    await r.find(card)
+    await r.openPopup()
+    await r.popupClick('Bu sayfada göster')
+    await expect(p.locator(host)).toHaveCount(0)
+    if (await r.popup()) keys('Escape')
+    await p.reload()
+    await p.waitForTimeout(300)
+    await expect(p.locator(host)).toHaveCount(0)
+    keys('Alt_L+Shift_L+h')
+    await r.find(card)
+    await r.context.close()
+    await r.start()
+    p = r.page
+    const after = await r.find(card)
+    expect([after.x, after.y, after.width, after.height]).toEqual([
+      resized.x,
+      resized.y,
+      resized.width,
+      resized.height,
+    ])
+    expect((await r.find('textarea')).value).toBe(message)
+    await p.goto(home + '?utm_source=app&fbclid=x#price')
+    await p.evaluate(() => scrollTo(0, 0))
+    await r.find(card)
+    for (const width of [768, 360, 1440]) {
+      await p.setViewportSize({ width, height: 810 })
+      await p.locator('#price').evaluate((el) => el.scrollIntoView({ block: 'center' }))
+      await p.waitForTimeout(200)
+      const box = await r.find(card)
+      expect(box.x).toBeGreaterThanOrEqual(0)
+      expect(box.x + box.width).toBeLessThanOrEqual(width)
+      const grip = await r.find('.grip')
+      expect(grip.y).toBeGreaterThanOrEqual(0)
+      expect(grip.y + grip.height).toBeLessThan(810)
+      if (width === 360) await p.screenshot({ path: shot('narrow') })
+    }
+    await p.goto(origin + '/ilan/oto')
+    await p.waitForTimeout(300)
+    await expect(p.locator(host)).toHaveCount(0)
+    await r.place('#photo')
+    await p.keyboard.insertText('Tramer kaydını iste.')
+    await r.click('.palette')
+    await r.click('.swatch[data-color=rose]')
+    await p.reload()
+    expect((await r.find('textarea')).value).toBe('Tramer kaydını iste.')
+    expect((await r.find(card)).color).toBe(papers.rose)
+    await p.screenshot({ path: shot('vehicle') })
+    await p.goto(home)
+    expect((await r.find('textarea')).value).toBe(message)
+  } finally {
+    await r.end()
+  }
+})
